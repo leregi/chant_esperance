@@ -11,7 +11,13 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final titles = [ { "id": 1, "title" : "Premiere Partie" } , { "id": 2, "title" : "Deuxieme Partie" } ];
+  final titles = [ 
+    { "id": 1, "title" : "Premiere Partie" } , 
+    { "id": 2, "title" : "Deuxieme Partie" } 
+    ];
+
+  MaterialColor partOneColor = Colors.red;
+  MaterialAccentColor partTwoColor = Colors.amberAccent;
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -36,7 +42,7 @@ class _HomePageState extends State<HomePage> {
               margin: EdgeInsets.only(left: screenWidth * 0.10, right: screenWidth * 0.10, bottom: screenWidth * 0.09),
               height: 200.0,
               decoration: BoxDecoration(
-                color: index == 1 ? Colors.red : Colors.amberAccent,
+                color: index == 1 ? partOneColor : partTwoColor,
                 borderRadius: index == 1 ?  BorderRadius.only(topLeft: Radius.circular(30.0)) : BorderRadius.only(bottomRight: Radius.circular(30.0))
               ),
               child: Center(child: Text(data["title"].toString()),),
