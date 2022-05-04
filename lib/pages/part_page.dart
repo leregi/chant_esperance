@@ -36,7 +36,6 @@ class _PartPageState extends State<PartPage> {
 
   @override
   void didChangeDependencies() {
-    // print(_sections);
     super.didChangeDependencies();
   }
 
@@ -44,10 +43,6 @@ class _PartPageState extends State<PartPage> {
     List<Map<String, Object>> results = [];
 
     if(enteredKeyword.isEmpty) {
-     print("object");
-    _sections.map((e) {
-      print(e["title"].toString());
-    });
       results = List.from(_sections);
     } else {
       results = _sections

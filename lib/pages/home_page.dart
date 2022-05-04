@@ -87,7 +87,6 @@ class _HomePageState extends State<HomePage> {
 
   Widget partContainer() =>  InkWell(
           onTap: (){
-            print("clicked");
           },
           child: Container(
             height: 200.0,

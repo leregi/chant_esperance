@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_typing_uninitialized_variables, prefer_const_constructors, avoid_unnecessary_containers
 
+import 'package:chant_esperance/pages/song_page.dart';
 import 'package:flutter/material.dart';
 
 class SubPartPage extends StatefulWidget {
@@ -114,22 +115,32 @@ class _SubPartPageState extends State<SubPartPage> {
                             left: screenWidth * 0.03,
                             right: screenWidth * 0.03,
                             ),
-                          child: ListTile(
-                            leading: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(_foundSections[index]["number"].toString()),
-                                Text(_foundSections[index]["title"].toString()),
-                              ],
+                          child: InkWell(
+                            onTap: () {
+                              Navigator.push(
+                              context, 
+                              MaterialPageRoute(
+                                builder: (context) => SongPage(),
+                                  ),
+                              );
+                            },
+                            child: ListTile(
+                              leading: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(_foundSections[index]["number"].toString()),
+                                  Text(_foundSections[index]["title"].toString()),
+                                ],
+                              ),
+                              trailing: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                Text("Couplets"),
+                                Text(_foundSections[index]["number"].toString())
+                              ],),
                             ),
-                            trailing: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                              Text("Couplets"),
-                              Text(_foundSections[index]["number"].toString())
-                            ],),
                           ),
                         ),
                       ) 
