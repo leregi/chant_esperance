@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'package:chant_esperance/pages/favorite_page.dart';
 import 'package:chant_esperance/pages/home_page.dart';
 import 'package:flutter/material.dart';
 
@@ -14,7 +15,7 @@ class _NavScreenState extends State<NavScreen> {
   int _selectedIndex = 0;
   final _screens = [
     HomePage(), 
-    const Scaffold(body: Center(child: Text("Chants Favoris"),),), 
+    FavoritePage(),
     const Scaffold(body: Center(child: Text("Reglages"),),), 
   ];
   @override
@@ -40,7 +41,7 @@ class _NavScreenState extends State<NavScreen> {
        unselectedFontSize: 10.0,
        items: const [
          BottomNavigationBarItem(
-           icon: Icon(Icons.home_max_outlined),
+           icon: Icon(Icons.home_outlined),
            activeIcon: Icon(Icons.home),
            label: "Accueil"
            ),
