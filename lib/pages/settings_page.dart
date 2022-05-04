@@ -1,0 +1,129 @@
+// ignore_for_file: avoid_unnecessary_containers
+
+import 'package:flutter/material.dart';
+
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({ Key? key }) : super(key: key);
+
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  bool _isSwitched = false;
+  double _value = 14.0;
+
+  void toggleSwitch(bool value) {
+    if(_isSwitched == false) 
+    {
+      setState(() {
+        _isSwitched = true;
+      });
+    } else {
+      setState(() {
+        _isSwitched = false;
+      });
+    }
+  }
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Reglages"),
+        centerTitle: true, 
+        backgroundColor: Colors.blueGrey,
+        elevation: 0.0,
+        titleTextStyle: const TextStyle(
+          color: Colors.white, 
+          fontWeight: FontWeight.bold
+          ), 
+        ),
+        body: Container(
+          margin: EdgeInsets.only(
+            top: screenWidth * 0.05, 
+            left: screenWidth * 0.03,
+            right: screenWidth * 0.03
+            ),
+          child: Column(
+            children: [
+              Container(
+                // ignore: prefer_const_constructors
+                decoration: BoxDecoration(
+                  border: const Border(
+                    bottom: BorderSide(
+                      color: Color.fromARGB(255, 226, 221, 221),
+                      width: 1.0
+                    ) )
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const Text("Theme"),
+                    Switch(
+                      value: _isSwitched, 
+                      onChanged: toggleSwitch,)
+                  ],
+                ),
+              ),
+              Container(
+                // margin: const EdgeInsets.only(top: 10.0),
+                padding: const EdgeInsets.only(top: 10.0, bottom: 15.0),
+                // ignore: prefer_const_constructors
+                decoration: BoxDecoration(
+                  border: const Border(
+                    bottom: BorderSide(
+                      color: Color.fromARGB(255, 226, 221, 221),
+                      width: 1.0
+                    ) )
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                     const Text("Taille Ecriture"),
+                     Text('${_value.round()}'),
+                  ],
+                ),
+              ),
+              Container(
+                child: Slider(
+                  min: 0.0,
+                  max: 50.0,
+                  value: _value,
+                  divisions: 10,
+                  label: '${_value.round()}',
+                  onChanged: (value) {
+                    setState(() {
+                     _value = value; 
+                    });
+                  } 
+                  ),
+              ),
+              Container(
+                padding: const EdgeInsets.only(top: 10.0, bottom: 15.0),
+                // ignore: prefer_const_constructors
+                decoration: BoxDecoration(
+                  border: const Border(
+                    bottom: BorderSide(
+                      color: Color.fromARGB(255, 226, 221, 221),
+                      width: 1.0
+                    ) )
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: const [
+                    Text("A propos"),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+
+    );
+  }
+}

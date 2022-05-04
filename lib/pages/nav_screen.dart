@@ -2,6 +2,7 @@
 
 import 'package:chant_esperance/pages/favorite_page.dart';
 import 'package:chant_esperance/pages/home_page.dart';
+import 'package:chant_esperance/pages/settings_page.dart';
 import 'package:flutter/material.dart';
 
 class NavScreen extends StatefulWidget {
@@ -16,8 +17,8 @@ class _NavScreenState extends State<NavScreen> {
   final _screens = [
     HomePage(), 
     FavoritePage(),
-    const Scaffold(body: Center(child: Text("Reglages"),),), 
-  ];
+    SettingsPage()
+      ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
