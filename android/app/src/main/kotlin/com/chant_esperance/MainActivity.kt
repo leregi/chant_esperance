@@ -1,4 +1,4 @@
-package com.example.chant_esperance
+package com.chant_esperance
 
 import io.flutter.embedding.android.FlutterActivity
 
