@@ -1,4 +1,3 @@
-import 'package:chant_esperance/pages/home_page.dart';
 import 'package:chant_esperance/pages/nav_screen.dart';
 import 'package:flutter/material.dart';
 

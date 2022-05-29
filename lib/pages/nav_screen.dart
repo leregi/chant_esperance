@@ -54,7 +54,7 @@ class _NavScreenState extends State<NavScreen> {
           BottomNavigationBarItem(
            icon: Icon(Icons.settings_outlined),
            activeIcon: Icon(Icons.settings),
-           label: "Accueil"
+           label: "Parametres"
            )
        ]), 
     );
