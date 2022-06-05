@@ -31,7 +31,10 @@ dependencies:
     sdk: flutter
   
   #state management
-  provider: ^6.0.2
+  provider: ^6.0.2 
+
+  #in memory 
+  shared_preferences: ^2.0.15
 
 
   # The following adds the Cupertino Icons font to your application.

@@ -1,8 +1,9 @@
+import 'package:chant_esperance/chantdesperance.dart';
 import 'package:chant_esperance/pages/nav_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const ChantDesperance());
 }
 
 class MyApp extends StatelessWidget {

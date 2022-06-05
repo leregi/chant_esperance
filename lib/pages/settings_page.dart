@@ -1,9 +1,11 @@
 // ignore_for_file: avoid_unnecessary_containers
 
+import 'package:chant_esperance/states/global_state_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({ Key? key }) : super(key: key);
+  const SettingsPage({Key? key}) : super(key: key);
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -14,8 +16,7 @@ class _SettingsPageState extends State<SettingsPage> {
   double _value = 14.0;
 
   void toggleSwitch(bool value) {
-    if(_isSwitched == false) 
-    {
+    if (_isSwitched == false) {
       setState(() {
         _isSwitched = true;
       });
@@ -25,71 +26,81 @@ class _SettingsPageState extends State<SettingsPage> {
       });
     }
   }
+
   @override
   Widget build(BuildContext context) {
+    final themeChange = Provider.of<GlobalStateProvider>(context);
     double screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text("Reglages"),
-        centerTitle: true, 
+        centerTitle: true,
         backgroundColor: Colors.blueGrey,
         elevation: 0.0,
-        titleTextStyle: const TextStyle(
-          color: Colors.white, 
-          fontWeight: FontWeight.bold
-          ), 
-        ),
-        body: Container(
-          margin: EdgeInsets.only(
-            top: screenWidth * 0.05, 
+        titleTextStyle:
+            const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+      ),
+      body: Container(
+        margin: EdgeInsets.only(
+            top: screenWidth * 0.05,
             left: screenWidth * 0.03,
-            right: screenWidth * 0.03
+            right: screenWidth * 0.03),
+        child: Column(
+          children: [
+            Container(
+              // ignore: prefer_const_constructors
+              decoration: BoxDecoration(
+                  border: const Border(
+                      bottom: BorderSide(
+                          color: Color.fromARGB(255, 226, 221, 221),
+                          width: 1.0))),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Text("Theme"),
+                  Switch(
+                    value: _isSwitched,
+                    onChanged: (_isSwitched) {
+                      themeChange.darkTheme = _isSwitched;
+                      toggleSwitch(_isSwitched);
+                      // if (_isSwitched == false) {
+                      //   setState(() {
+                      //     _isSwitched = true;
+                      //   });
+                      //   themeChange.darkTheme = _isSwitched;
+                      // } else {
+                      //   setState(() {
+                      //     _isSwitched = false;
+                      //   });
+                      //   themeChange.darkTheme = _isSwitched;
+                      // }
+                    },
+                  )
+                ],
+              ),
             ),
-          child: Column(
-            children: [
-              Container(
-                // ignore: prefer_const_constructors
-                decoration: BoxDecoration(
+            Container(
+              // margin: const EdgeInsets.only(top: 10.0),
+              padding: const EdgeInsets.only(top: 10.0, bottom: 15.0),
+              // ignore: prefer_const_constructors
+              decoration: BoxDecoration(
                   border: const Border(
-                    bottom: BorderSide(
-                      color: Color.fromARGB(255, 226, 221, 221),
-                      width: 1.0
-                    ) )
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const Text("Theme"),
-                    Switch(
-                      value: _isSwitched, 
-                      onChanged: toggleSwitch,)
-                  ],
-                ),
+                      bottom: BorderSide(
+                          color: Color.fromARGB(255, 226, 221, 221),
+                          width: 1.0))),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Text("Taille Ecriture"),
+                  Text('${_value.round()}'),
+                ],
               ),
-              Container(
-                // margin: const EdgeInsets.only(top: 10.0),
-                padding: const EdgeInsets.only(top: 10.0, bottom: 15.0),
-                // ignore: prefer_const_constructors
-                decoration: BoxDecoration(
-                  border: const Border(
-                    bottom: BorderSide(
-                      color: Color.fromARGB(255, 226, 221, 221),
-                      width: 1.0
-                    ) )
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                     const Text("Taille Ecriture"),
-                     Text('${_value.round()}'),
-                  ],
-                ),
-              ),
-              Container(
-                child: Slider(
+            ),
+            Container(
+              child: Slider(
                   min: 0.0,
                   max: 50.0,
                   value: _value,
@@ -97,33 +108,29 @@ class _SettingsPageState extends State<SettingsPage> {
                   label: '${_value.round()}',
                   onChanged: (value) {
                     setState(() {
-                     _value = value; 
+                      _value = value;
                     });
-                  } 
-                  ),
-              ),
-              Container(
-                padding: const EdgeInsets.only(top: 10.0, bottom: 15.0),
-                // ignore: prefer_const_constructors
-                decoration: BoxDecoration(
+                  }),
+            ),
+            Container(
+              padding: const EdgeInsets.only(top: 10.0, bottom: 15.0),
+              // ignore: prefer_const_constructors
+              decoration: BoxDecoration(
                   border: const Border(
-                    bottom: BorderSide(
-                      color: Color.fromARGB(255, 226, 221, 221),
-                      width: 1.0
-                    ) )
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: const [
-                    Text("A propos"),
-                  ],
-                ),
+                      bottom: BorderSide(
+                          color: Color.fromARGB(255, 226, 221, 221),
+                          width: 1.0))),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: const [
+                  Text("A propos"),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-
+      ),
     );
   }
 }
