@@ -14,16 +14,104 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _sections = [
-    {"id": 1, "title": "Chant d'Esperance", "number": 335},
-    {"id": 2, "title": "Melodies Joyeuses Francais", "number": 335},
-    {"id": 3, "title": "Melodies Joyeuses Creole", "number": 335},
-    {"id": 4, "title": "Reveillons Nous Francais", "number": 335},
-    {"id": 5, "title": "Reveillons Nous Creole", "number": 335},
-    {"id": 6, "title": "Reveillons Nous Chretiens", "number": 335},
-    {"id": 7, "title": "Haiti Chante avec Radio Lumiere", "number": 335},
-    {"id": 8, "title": "Echo Des Elus", "number": 335},
-    {"id": 9, "title": "L'ombre du Reveil", "number": 335},
-    {"id": 10, "title": "L'ombre du Reveil Creole", "number": 335}
+    {
+      "id": 1,
+      "title": "Chants d’Espérance",
+      "number": 335,
+      "color": "0XffFFFFFF"
+    },
+    {
+      "id": 2,
+      "title": "Chants d’Espérance Kreyol",
+      "number": 155,
+      "color": "0XffFFFFFF"
+    },
+    {
+      "id": 3,
+      "title": "Choeurs C E Francais",
+      "number": 51,
+      "color": "0XffE6E6FA"
+    },
+    {
+      "id": 4,
+      "title": "Choeurs C E Kreyol",
+      "number": 80,
+      "color": "0XffE6E6FA"
+    },
+    {
+      "id": 5,
+      "title": "Melodies Joyeuses Francais",
+      "number": 183,
+      "color": "0XffFFC0CB"
+    },
+    {
+      "id": 3,
+      "title": "Melodies Joyeuses Kreyol",
+      "number": 85,
+      "color": "0XffFFC0CB"
+    },
+    {
+      "id": 4,
+      "title": "Haiti chante avec Radio Lumière Chant",
+      "number": 92,
+      "color": "0XffF6BE0"
+    },
+    {
+      "id": 5,
+      "title": "Haiti chante avec Radio Lumière Chant Ke yo",
+      "number": 42,
+      "color": "0XffF6BE0"
+    },
+    {
+      "id": 6,
+      "title": "La Voix du Réveil Francais",
+      "number": 47,
+      "color": "0Xff4AEC4"
+    },
+    {
+      "id": 7,
+      "title": "La Voix du Réveil Kreyol",
+      "number": 47,
+      "color": "0Xff4AEC4"
+    },
+    {
+      "id": 8,
+      "title": "Réveillons-Nous Francais",
+      "number": 95,
+      "color": "0Xff00873E"
+    },
+    {
+      "id": 9,
+      "title": "Réveillons-Nous Kreyol",
+      "number": 95,
+      "color": "0Xff00873E"
+    },
+    {"id": 10, "title": "Echo des Elus", "number": 84, "color": "0XffAb784E"},
+    {
+      "id": 11,
+      "title": "L’Ombre du Réveil",
+      "number": 134,
+      "color": "0XffE8D2B9"
+    },
+    {"id": 12, "title": "Gloire à l’Agneau", "number": 65, "color": "0XD2B48C"},
+    {
+      "id": 13,
+      "title": "Réveillons-nous Chrétiens",
+      "number": 71,
+      "color": "0Xff154734"
+    },
+    {
+      "id": 14,
+      "title": "Cantiques de Béraca",
+      "number": 46,
+      "color": "0XffD2B48C"
+    },
+    {
+      "id": 15,
+      "title": "Cantiques Spéciaux",
+      "number": 18,
+      "color": "0XffFFFFFF"
+    }
   ];
 
   List<Map<String, Object>> _foundSections = [];
@@ -108,59 +196,62 @@ class _HomePageState extends State<HomePage> {
                 child: _foundSections.isNotEmpty
                     ? ListView.builder(
                         itemCount: _foundSections.length,
-                        itemBuilder: (context, index) => Card(
-                              key: ValueKey(_foundSections[index]["id"]),
-                              color: const Color.fromARGB(10, 74, 165, 165),
-                              child: Container(
-                                margin: EdgeInsets.only(
-                                  left: screenWidth * 0.03,
-                                  right: screenWidth * 0.03,
-                                ),
-                                child: InkWell(
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => SubPartPage(
-                                          mainTitle: _foundSections[index]
-                                                  ["title"]
-                                              .toString(),
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                  child: ListTile(
-                                    leading: Text(
-                                      _foundSections[index]["title"].toString(),
-                                      style: TextStyle(
-                                        fontSize: state.customFontSize,
+                        itemBuilder: (context, index) {
+                          final cardBackgroundColor = int.parse(
+                              _foundSections[index]["color"].toString());
+                          return Card(
+                            key: ValueKey(_foundSections[index]["id"]),
+                            color: Color(cardBackgroundColor),
+                            child: Container(
+                              margin: EdgeInsets.only(
+                                left: screenWidth * 0.03,
+                                right: screenWidth * 0.03,
+                              ),
+                              child: InkWell(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => SubPartPage(
+                                        mainTitle: _foundSections[index]
+                                                ["title"]
+                                            .toString(),
                                       ),
                                     ),
-                                    trailing: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "Chants",
-                                          style: TextStyle(
-                                            fontSize: state.customFontSize,
-                                          ),
-                                        ),
-                                        Text(
-                                          _foundSections[index]["number"]
-                                              .toString(),
-                                          style: TextStyle(
-                                            fontSize: state.customFontSize,
-                                          ),
-                                        )
-                                      ],
+                                  );
+                                },
+                                child: ListTile(
+                                  leading: Text(
+                                    _foundSections[index]["title"].toString(),
+                                    style: TextStyle(
+                                      fontSize: state.customFontSize,
                                     ),
+                                  ),
+                                  trailing: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "Chants",
+                                        style: TextStyle(
+                                          fontSize: state.customFontSize,
+                                        ),
+                                      ),
+                                      Text(
+                                        _foundSections[index]["number"]
+                                            .toString(),
+                                        style: TextStyle(
+                                          fontSize: state.customFontSize,
+                                        ),
+                                      )
+                                    ],
                                   ),
                                 ),
                               ),
-                            ))
+                            ),
+                          );
+                        })
                     : Center(
                         child: const Text(
                           "No Results",
