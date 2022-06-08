@@ -29,7 +29,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final themeChange = Provider.of<GlobalStateProvider>(context);
+    final state = Provider.of<GlobalStateProvider>(context);
     double screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
@@ -63,7 +63,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   Switch(
                     value: _isSwitched,
                     onChanged: (_isSwitched) {
-                      themeChange.darkTheme = _isSwitched;
+                      state.darkTheme = _isSwitched;
                       toggleSwitch(_isSwitched);
                       // if (_isSwitched == false) {
                       //   setState(() {
@@ -102,11 +102,12 @@ class _SettingsPageState extends State<SettingsPage> {
             Container(
               child: Slider(
                   min: 0.0,
-                  max: 50.0,
-                  value: _value,
+                  max: 25.0,
+                  value: state.customFontSize,
                   divisions: 10,
                   label: '${_value.round()}',
                   onChanged: (value) {
+                    state.customFontSize = value;
                     setState(() {
                       _value = value;
                     });
