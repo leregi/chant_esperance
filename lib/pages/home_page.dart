@@ -216,6 +216,7 @@ class _HomePageState extends State<HomePage> {
                                         mainTitle: _foundSections[index]
                                                 ["title"]
                                             .toString(),
+                                        mainColor: cardBackgroundColor,
                                       ),
                                     ),
                                   );

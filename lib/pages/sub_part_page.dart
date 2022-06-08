@@ -5,25 +5,32 @@ import 'package:flutter/material.dart';
 
 class SubPartPage extends StatefulWidget {
   final String mainTitle;
-  const SubPartPage({ Key? key, required this.mainTitle }) : super(key: key);
+  final int mainColor;
+  const SubPartPage(
+      {Key? key, required this.mainTitle, required this.mainColor})
+      : super(key: key);
 
   @override
-  _SubPartPageState createState() => _SubPartPageState(); 
+  _SubPartPageState createState() => _SubPartPageState();
 }
 
 class _SubPartPageState extends State<SubPartPage> {
-  
-  final  _sections = [
-    { "id": 1, "title": "Chant d'Esperance", "number": 1, "verset": 5 },
-    { "id": 2, "title": "Melodies Joyeuses Francais", "number": 2, "verset": 4 },
-    { "id": 3, "title": "Melodies Joyeuses Creole", "number": 3, "verset": 5 },
-    { "id": 4, "title": "Reveillons Nous Francais", "number": 4, "verset": 3 },
-    { "id": 5, "title": "Reveillons Nous Creole", "number": 5, "verset": 6 },
-    { "id": 6, "title": "Reveillons Nous Chretiens", "number": 6, "verset": 4 },
-    { "id": 7, "title": "Haiti Chante avec Radio Lumiere", "number": 7, "verset": 8 },
-    { "id": 8, "title": "Echo Des Elus", "number": 8, "verset": 5 },
-    { "id": 9, "title": "L'ombre du Reveil", "number": 9, "verset": 3 },
-    { "id": 10, "title": "L'ombre du Reveil Creole", "number": 10, "verset": 5 }
+  final _sections = [
+    {"id": 1, "title": "Chant d'Esperance", "number": 1, "verset": 5},
+    {"id": 2, "title": "Melodies Joyeuses Francais", "number": 2, "verset": 4},
+    {"id": 3, "title": "Melodies Joyeuses Creole", "number": 3, "verset": 5},
+    {"id": 4, "title": "Reveillons Nous Francais", "number": 4, "verset": 3},
+    {"id": 5, "title": "Reveillons Nous Creole", "number": 5, "verset": 6},
+    {"id": 6, "title": "Reveillons Nous Chretiens", "number": 6, "verset": 4},
+    {
+      "id": 7,
+      "title": "Haiti Chante avec Radio Lumiere",
+      "number": 7,
+      "verset": 8
+    },
+    {"id": 8, "title": "Echo Des Elus", "number": 8, "verset": 5},
+    {"id": 9, "title": "L'ombre du Reveil", "number": 9, "verset": 3},
+    {"id": 10, "title": "L'ombre du Reveil Creole", "number": 10, "verset": 5}
   ];
 
   List<Map<String, Object>> _foundSections = [];
@@ -43,16 +50,15 @@ class _SubPartPageState extends State<SubPartPage> {
   void _filter(String enteredKeyword) {
     List<Map<String, Object>> results = [];
 
-    if(enteredKeyword.isEmpty) {
+    if (enteredKeyword.isEmpty) {
       results = List.from(_sections);
     } else {
       results = _sections
-          .where((section) => 
-                section["title"]
-                  .toString()
-                  .toLowerCase()
-                  .contains(enteredKeyword.toLowerCase())
-      ).toList();
+          .where((section) => section["title"]
+              .toString()
+              .toLowerCase()
+              .contains(enteredKeyword.toLowerCase()))
+          .toList();
     }
 
     setState(() {
@@ -66,34 +72,29 @@ class _SubPartPageState extends State<SubPartPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.mainTitle),
-        centerTitle: true, 
-        backgroundColor: Colors.amber,
+        centerTitle: true,
+        backgroundColor: Color(widget.mainColor),
         elevation: 0.0,
-        titleTextStyle: const TextStyle(
-          color: Colors.white, 
-          fontWeight: FontWeight.bold
-          ), 
-        ),
+        titleTextStyle:
+            const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: [
             Container(
-              margin:  EdgeInsets.only(
-                top: screenWidth * 0.05, 
-                left: screenWidth * 0.03,
-                right: screenWidth * 0.03
-                ),
+              margin: EdgeInsets.only(
+                  top: screenWidth * 0.05,
+                  left: screenWidth * 0.03,
+                  right: screenWidth * 0.03),
               decoration: BoxDecoration(
-                border: Border.all(
-                  width: 1.0,
-                  color: Colors.grey,
-                  style: BorderStyle.solid
-                )
-              ),
+                  border: Border.all(
+                      width: 1.0,
+                      color: Colors.grey,
+                      style: BorderStyle.solid)),
               child: TextField(
                 onChanged: (value) => _filter(value),
-                decoration:  const InputDecoration(
+                decoration: const InputDecoration(
                   labelText: "Recherche",
                   prefixIcon: Icon(Icons.search),
                 ),
@@ -101,62 +102,70 @@ class _SubPartPageState extends State<SubPartPage> {
             ),
             const SizedBox(
               height: 20.0,
-              ),
+            ),
             Container(
               child: Expanded(
-                child: _foundSections.isNotEmpty 
+                child: _foundSections.isNotEmpty
                     ? ListView.builder(
-                      itemCount: _foundSections.length,
-                      itemBuilder: (context, index) => Card(
-                        key: ValueKey(_foundSections[index]["id"]),
-                        color: const Color.fromARGB(10, 74, 165, 165),
-                        child: Container(
-                          margin: EdgeInsets.only(
-                            left: screenWidth * 0.03,
-                            right: screenWidth * 0.03,
-                            ),
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.push(
-                              context, 
-                              MaterialPageRoute(
-                                builder: (context) => SongPage(),
+                        itemCount: _foundSections.length,
+                        itemBuilder: (context, index) => Card(
+                              key: ValueKey(_foundSections[index]["id"]),
+                              color: Color(widget.mainColor),
+                              child: Container(
+                                margin: EdgeInsets.only(
+                                  left: screenWidth * 0.03,
+                                  right: screenWidth * 0.03,
+                                ),
+                                child: InkWell(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => SongPage(),
+                                      ),
+                                    );
+                                  },
+                                  child: ListTile(
+                                    leading: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(_foundSections[index]["number"]
+                                            .toString()),
+                                        Text(_foundSections[index]["title"]
+                                            .toString()),
+                                      ],
+                                    ),
+                                    trailing: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text("Couplets"),
+                                        Text(_foundSections[index]["number"]
+                                            .toString())
+                                      ],
+                                    ),
                                   ),
-                              );
-                            },
-                            child: ListTile(
-                              leading: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(_foundSections[index]["number"].toString()),
-                                  Text(_foundSections[index]["title"].toString()),
-                                ],
+                                ),
                               ),
-                              trailing: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                Text("Couplets"),
-                                Text(_foundSections[index]["number"].toString())
-                              ],),
-                            ),
+                            ))
+                    : Center(
+                        child: const Text(
+                          "No Results",
+                          style: TextStyle(
+                            fontSize: 24.0,
                           ),
                         ),
-                      ) 
-                )
-                :  Center(
-                  child: const Text(
-                    "No Results",
-                    style: TextStyle(
-                      fontSize: 24.0,
-                    ),
-                  ),
-                ),
+                      ),
               ),
-            )],
+            )
+          ],
         ),
-      ),  
+      ),
     );
   }
 }
