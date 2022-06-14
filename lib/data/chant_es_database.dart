@@ -69,4 +69,8 @@ class ChantEsDatabase {
   //     )
   //     """);
   // }
+
+  static Future<void> createSection() async {
+    await _database?.transaction((txn) async => null);
+  }
 }
