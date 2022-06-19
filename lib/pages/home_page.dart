@@ -5,8 +5,9 @@ import 'dart:convert';
 import 'package:chant_esperance/pages/sub_part_page.dart';
 import 'package:chant_esperance/states/global_state_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+
+import '../data/chant_es_database.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -16,108 +17,108 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  // final _sections = [
-  //   {
-  //     "id": 1,
-  //     "title": "Chants d’Espérance",
-  //     "number": 335,
-  //     "color": "0XffFFFFFF"
-  //   },
-  //   {
-  //     "id": 2,
-  //     "title": "Chants d’Espérance Kreyol",
-  //     "number": 155,
-  //     "color": "0XffFFFFFF"
-  //   },
-  //   {
-  //     "id": 3,
-  //     "title": "Choeurs C E Francais",
-  //     "number": 51,
-  //     "color": "0XffE6E6FA"
-  //   },
-  //   {
-  //     "id": 4,
-  //     "title": "Choeurs C E Kreyol",
-  //     "number": 80,
-  //     "color": "0XffE6E6FA"
-  //   },
-  //   {
-  //     "id": 5,
-  //     "title": "Melodies Joyeuses Francais",
-  //     "number": 183,
-  //     "color": "0XffFFC0CB"
-  //   },
-  //   {
-  //     "id": 3,
-  //     "title": "Melodies Joyeuses Kreyol",
-  //     "number": 85,
-  //     "color": "0XffFFC0CB"
-  //   },
-  //   {
-  //     "id": 4,
-  //     "title": "Haiti chante avec Radio Lumière Chant",
-  //     "number": 92,
-  //     "color": "0XffF6BE0"
-  //   },
-  //   {
-  //     "id": 5,
-  //     "title": "Haiti chante avec Radio Lumière Chant Ke yo",
-  //     "number": 42,
-  //     "color": "0XffF6BE0"
-  //   },
-  //   {
-  //     "id": 6,
-  //     "title": "La Voix du Réveil Francais",
-  //     "number": 47,
-  //     "color": "0Xff4AEC4"
-  //   },
-  //   {
-  //     "id": 7,
-  //     "title": "La Voix du Réveil Kreyol",
-  //     "number": 47,
-  //     "color": "0Xff4AEC4"
-  //   },
-  //   {
-  //     "id": 8,
-  //     "title": "Réveillons-Nous Francais",
-  //     "number": 95,
-  //     "color": "0Xff00873E"
-  //   },
-  //   {
-  //     "id": 9,
-  //     "title": "Réveillons-Nous Kreyol",
-  //     "number": 95,
-  //     "color": "0Xff00873E"
-  //   },
-  //   {"id": 10, "title": "Echo des Elus", "number": 84, "color": "0XffAb784E"},
-  //   {
-  //     "id": 11,
-  //     "title": "L’Ombre du Réveil",
-  //     "number": 134,
-  //     "color": "0XffE8D2B9"
-  //   },
-  //   {"id": 12, "title": "Gloire à l’Agneau", "number": 65, "color": "0XD2B48C"},
-  //   {
-  //     "id": 13,
-  //     "title": "Réveillons-nous Chrétiens",
-  //     "number": 71,
-  //     "color": "0Xff154734"
-  //   },
-  //   {
-  //     "id": 14,
-  //     "title": "Cantiques de Béraca",
-  //     "number": 46,
-  //     "color": "0XffD2B48C"
-  //   },
-  //   {
-  //     "id": 15,
-  //     "title": "Cantiques Spéciaux",
-  //     "number": 18,
-  //     "color": "0XffFFFFFF"
-  //   }
-  // ];
+  final _sections = [
+    {
+      "id": 1,
+      "title": "Chants d’Espérance",
+      "number": 335,
+      "color": "0XffFFFFFF"
+    },
+    {
+      "id": 2,
+      "title": "Chants d’Espérance Kreyol",
+      "number": 155,
+      "color": "0XffFFFFFF"
+    },
+    {
+      "id": 3,
+      "title": "Choeurs C E Francais",
+      "number": 51,
+      "color": "0XffE6E6FA"
+    },
+    {
+      "id": 4,
+      "title": "Choeurs C E Kreyol",
+      "number": 80,
+      "color": "0XffE6E6FA"
+    },
+    {
+      "id": 5,
+      "title": "Melodies Joyeuses Francais",
+      "number": 183,
+      "color": "0XffFFC0CB"
+    },
+    {
+      "id": 3,
+      "title": "Melodies Joyeuses Kreyol",
+      "number": 85,
+      "color": "0XffFFC0CB"
+    },
+    {
+      "id": 4,
+      "title": "Haiti chante avec Radio Lumière Chant",
+      "number": 92,
+      "color": "0XffF6BE0"
+    },
+    {
+      "id": 5,
+      "title": "Haiti chante avec Radio Lumière Chant Ke yo",
+      "number": 42,
+      "color": "0XffF6BE0"
+    },
+    {
+      "id": 6,
+      "title": "La Voix du Réveil Francais",
+      "number": 47,
+      "color": "0Xff4AEC4"
+    },
+    {
+      "id": 7,
+      "title": "La Voix du Réveil Kreyol",
+      "number": 47,
+      "color": "0Xff4AEC4"
+    },
+    {
+      "id": 8,
+      "title": "Réveillons-Nous Francais",
+      "number": 95,
+      "color": "0Xff00873E"
+    },
+    {
+      "id": 9,
+      "title": "Réveillons-Nous Kreyol",
+      "number": 95,
+      "color": "0Xff00873E"
+    },
+    {"id": 10, "title": "Echo des Elus", "number": 84, "color": "0XffAb784E"},
+    {
+      "id": 11,
+      "title": "L’Ombre du Réveil",
+      "number": 134,
+      "color": "0XffE8D2B9"
+    },
+    {"id": 12, "title": "Gloire à l’Agneau", "number": 65, "color": "0XD2B48C"},
+    {
+      "id": 13,
+      "title": "Réveillons-nous Chrétiens",
+      "number": 71,
+      "color": "0Xff154734"
+    },
+    {
+      "id": 14,
+      "title": "Cantiques de Béraca",
+      "number": 46,
+      "color": "0XffD2B48C"
+    },
+    {
+      "id": 15,
+      "title": "Cantiques Spéciaux",
+      "number": 18,
+      "color": "0XffFFFFFF"
+    }
+  ];
 
-  List<Map<String, Object>> _sections = [];
+  // List<Map<String, Object>> _sections = [];
   List<Map<String, Object>> _foundSections = [];
 
   @override
@@ -128,19 +129,19 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void didChangeDependencies() {
-    print("before read json");
     readJson();
     super.didChangeDependencies();
   }
 
   Future<void> readJson() async {
-    final String response =
-        await rootBundle.loadString('assets/chant_ES/section.json');
-    final data = await json.decode(response);
-    print(data["sections"].runtimeType);
-    setState(() {
-      // _sections = data["sections"][0];
-    });
+    await ChantEsDatabase.getMainSections();
+    await ChantEsDatabase.getSubSections();
+    // final String response =
+    //     await rootBundle.loadString('assets/chant_ES/section.json');
+    // final data = await json.decode(response);
+    // setState(() {
+    //   _sections = data["sections"];
+    // });
   }
 
   void _filter(String enteredKeyword) {

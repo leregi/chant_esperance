@@ -22,21 +22,48 @@ class ChantEsDatabase {
   static Database? _database;
 
   Future<String> databasePath() async {
-    return await rootBundle.loadString('assets/chant_ES/section.json');
+    return await rootBundle.loadString('assets/chant_esperance.db');
   }
 
   FutureOr<Database?> get database async {
-    if (_database != null) {
-      return _database;
-    } else {
-      _database = await _initDatabase();
-    }
+    // if (_database != null) {
+    //   return _database;
+    // } else {
+    //   _database = await _initDatabase();
+    // }
+    return _database ??= await _initDatabase();
   }
 
   _initDatabase() async {
-    final path = await databasePath();
+    // final path = await databasePath();
     // Directory documentsDirectory = await getApplicationDocumentsDirectory();
     // String path = join(documentsDirectory.path, _databaseName);
+    var databasesPath = await getDatabasesPath();
+    var path = join(databasesPath, "chant_esperance.db");
+
+// Check if the database exists
+    var exists = await databaseExists(path);
+
+    if (!exists) {
+      // Should happen only the first time you launch your application
+      print("Creating new copy from asset");
+
+      // Make sure the parent directory exists
+      try {
+        await Directory(dirname(path)).create(recursive: true);
+      } catch (_) {}
+
+      // Copy from asset
+      ByteData data =
+          await rootBundle.load(join("assets", "chant_esperance.db"));
+      List<int> bytes =
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+
+      // Write and flush the bytes written
+      await File(path).writeAsBytes(bytes, flush: true);
+    } else {
+      print("Opening existing database");
+    }
     return await openDatabase(path,
         version: _databaseVersion, onCreate: onCreate);
   }
@@ -57,7 +84,7 @@ class ChantEsDatabase {
             subSectionId INTEGER,
             number INTEGER NOT NULL,
             title STRING NOT NULL,
-            sectionId INTEGER NOT NUL 
+            sectionId INTEGER NOT NULL, 
             text TEXT NOT NULL,
             is_favorite INTEGER
           )
@@ -79,7 +106,7 @@ class ChantEsDatabase {
 
   static Future<List<MainSection?>> getMainSections() async {
     Database? db = await instance.database;
-
+    print(db);
     List<Map<String, dynamic>> results = await db!.rawQuery('''
      SELECT * FROM $_table_main_section
     ''');
@@ -111,6 +138,7 @@ class ChantEsDatabase {
         subSections.add(subSection);
       }
     }
+    print("inside sub section");
     subSections.forEach((element) {
       print(element);
     });

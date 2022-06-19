@@ -40,13 +40,18 @@ class MainSection {
         createdAt: createdAt ?? this.createdAt,
       );
 
-  factory MainSection.fromJson(Map<String, dynamic> json) => MainSection(
-        sectionId: json["sectionId"],
-        sectionTitle: json["sectionTitle"],
-        number: json["number"],
-        bannerColor: json["bannerColor"],
-        createdAt: json["createdAt"],
-      );
+  factory MainSection.fromJson(Map<String, dynamic> json) {
+    print("type: ${json["sectionId"].runtimeType}");
+    return MainSection(
+      sectionId: json["sectionId"].runtimeType == int
+          ? json["sectionId"]
+          : int.parse(json["sectionId"].toString()),
+      sectionTitle: json["sectionTitle"],
+      number: json["number"],
+      bannerColor: json["bannerColor"],
+      createdAt: json["createdAt"],
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "sectionId": sectionId,
