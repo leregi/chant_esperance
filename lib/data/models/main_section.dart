@@ -14,24 +14,28 @@ class MainSection {
   MainSection({
     required this.sectionId,
     required this.sectionTitle,
+    required this.number,
     required this.bannerColor,
-    required this.createdAt,
+    this.createdAt,
   });
 
   int sectionId;
   String sectionTitle;
+  int number;
   String bannerColor;
-  String createdAt;
+  String? createdAt;
 
   MainSection copyWith({
     int? sectionId,
     String? sectionTitle,
+    int? number,
     String? bannerColor,
     String? createdAt,
   }) =>
       MainSection(
         sectionId: sectionId ?? this.sectionId,
         sectionTitle: sectionTitle ?? this.sectionTitle,
+        number: number ?? this.number,
         bannerColor: bannerColor ?? this.bannerColor,
         createdAt: createdAt ?? this.createdAt,
       );
@@ -39,6 +43,7 @@ class MainSection {
   factory MainSection.fromJson(Map<String, dynamic> json) => MainSection(
         sectionId: json["sectionId"],
         sectionTitle: json["sectionTitle"],
+        number: json["number"],
         bannerColor: json["bannerColor"],
         createdAt: json["createdAt"],
       );
@@ -46,6 +51,7 @@ class MainSection {
   Map<String, dynamic> toJson() => {
         "sectionId": sectionId,
         "sectionTitle": sectionTitle,
+        "number": number,
         "bannerColor": bannerColor,
         "createdAt": createdAt,
       };

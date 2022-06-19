@@ -134,10 +134,12 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> readJson() async {
-    final String response = await rootBundle.loadString('assets/section.json');
+    final String response =
+        await rootBundle.loadString('assets/chant_ES/section.json');
     final data = await json.decode(response);
+    print(data["sections"].runtimeType);
     setState(() {
-      _sections = data["section"];
+      // _sections = data["sections"][0];
     });
   }
 
