@@ -126,7 +126,7 @@ class ChantEsDatabase {
     return mainSections;
   }
 
-  static Future<List<SubSection?>> getSubSections() async {
+  static Future<List<SubSection>> getSubSections() async {
     Database? db = await instance.database;
 
     List<Map<String, dynamic>> results = await db!.rawQuery('''
