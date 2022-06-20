@@ -19,113 +19,118 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final _sections = [
-    {
-      "id": 1,
-      "title": "Chants d’Espérance",
-      "number": 335,
-      "color": "0XffFFFFFF"
-    },
-    {
-      "id": 2,
-      "title": "Chants d’Espérance Kreyol",
-      "number": 155,
-      "color": "0XffFFFFFF"
-    },
-    {
-      "id": 3,
-      "title": "Choeurs C E Francais",
-      "number": 51,
-      "color": "0XffE6E6FA"
-    },
-    {
-      "id": 4,
-      "title": "Choeurs C E Kreyol",
-      "number": 80,
-      "color": "0XffE6E6FA"
-    },
-    {
-      "id": 5,
-      "title": "Melodies Joyeuses Francais",
-      "number": 183,
-      "color": "0XffFFC0CB"
-    },
-    {
-      "id": 3,
-      "title": "Melodies Joyeuses Kreyol",
-      "number": 85,
-      "color": "0XffFFC0CB"
-    },
-    {
-      "id": 4,
-      "title": "Haiti chante avec Radio Lumière Chant",
-      "number": 92,
-      "color": "0XffF6BE0"
-    },
-    {
-      "id": 5,
-      "title": "Haiti chante avec Radio Lumière Chant Ke yo",
-      "number": 42,
-      "color": "0XffF6BE0"
-    },
-    {
-      "id": 6,
-      "title": "La Voix du Réveil Francais",
-      "number": 47,
-      "color": "0Xff4AEC4"
-    },
-    {
-      "id": 7,
-      "title": "La Voix du Réveil Kreyol",
-      "number": 47,
-      "color": "0Xff4AEC4"
-    },
-    {
-      "id": 8,
-      "title": "Réveillons-Nous Francais",
-      "number": 95,
-      "color": "0Xff00873E"
-    },
-    {
-      "id": 9,
-      "title": "Réveillons-Nous Kreyol",
-      "number": 95,
-      "color": "0Xff00873E"
-    },
-    {"id": 10, "title": "Echo des Elus", "number": 84, "color": "0XffAb784E"},
-    {
-      "id": 11,
-      "title": "L’Ombre du Réveil",
-      "number": 134,
-      "color": "0XffE8D2B9"
-    },
-    {"id": 12, "title": "Gloire à l’Agneau", "number": 65, "color": "0XD2B48C"},
-    {
-      "id": 13,
-      "title": "Réveillons-nous Chrétiens",
-      "number": 71,
-      "color": "0Xff154734"
-    },
-    {
-      "id": 14,
-      "title": "Cantiques de Béraca",
-      "number": 46,
-      "color": "0XffD2B48C"
-    },
-    {
-      "id": 15,
-      "title": "Cantiques Spéciaux",
-      "number": 18,
-      "color": "0XffFFFFFF"
-    }
-  ];
+  // final _sections = [
+  //   {
+  //     "id": 1,
+  //     "title": "Chants d’Espérance",
+  //     "number": 335,
+  //     "color": "0XffFFFFFF"
+  //   },
+  //   {
+  //     "id": 2,
+  //     "title": "Chants d’Espérance Kreyol",
+  //     "number": 155,
+  //     "color": "0XffFFFFFF"
+  //   },
+  //   {
+  //     "id": 3,
+  //     "title": "Choeurs C E Francais",
+  //     "number": 51,
+  //     "color": "0XffE6E6FA"
+  //   },
+  //   {
+  //     "id": 4,
+  //     "title": "Choeurs C E Kreyol",
+  //     "number": 80,
+  //     "color": "0XffE6E6FA"
+  //   },
+  //   {
+  //     "id": 5,
+  //     "title": "Melodies Joyeuses Francais",
+  //     "number": 183,
+  //     "color": "0XffFFC0CB"
+  //   },
+  //   {
+  //     "id": 3,
+  //     "title": "Melodies Joyeuses Kreyol",
+  //     "number": 85,
+  //     "color": "0XffFFC0CB"
+  //   },
+  //   {
+  //     "id": 4,
+  //     "title": "Haiti chante avec Radio Lumière Chant",
+  //     "number": 92,
+  //     "color": "0XffF6BE0"
+  //   },
+  //   {
+  //     "id": 5,
+  //     "title": "Haiti chante avec Radio Lumière Chant Ke yo",
+  //     "number": 42,
+  //     "color": "0XffF6BE0"
+  //   },
+  //   {
+  //     "id": 6,
+  //     "title": "La Voix du Réveil Francais",
+  //     "number": 47,
+  //     "color": "0Xff4AEC4"
+  //   },
+  //   {
+  //     "id": 7,
+  //     "title": "La Voix du Réveil Kreyol",
+  //     "number": 47,
+  //     "color": "0Xff4AEC4"
+  //   },
+  //   {
+  //     "id": 8,
+  //     "title": "Réveillons-Nous Francais",
+  //     "number": 95,
+  //     "color": "0Xff00873E"
+  //   },
+  //   {
+  //     "id": 9,
+  //     "title": "Réveillons-Nous Kreyol",
+  //     "number": 95,
+  //     "color": "0Xff00873E"
+  //   },
+  //   {"id": 10, "title": "Echo des Elus", "number": 84, "color": "0XffAb784E"},
+  //   {
+  //     "id": 11,
+  //     "title": "L’Ombre du Réveil",
+  //     "number": 134,
+  //     "color": "0XffE8D2B9"
+  //   },
+  //   {"id": 12, "title": "Gloire à l’Agneau", "number": 65, "color": "0XD2B48C"},
+  //   {
+  //     "id": 13,
+  //     "title": "Réveillons-nous Chrétiens",
+  //     "number": 71,
+  //     "color": "0Xff154734"
+  //   },
+  //   {
+  //     "id": 14,
+  //     "title": "Cantiques de Béraca",
+  //     "number": 46,
+  //     "color": "0XffD2B48C"
+  //   },
+  //   {
+  //     "id": 15,
+  //     "title": "Cantiques Spéciaux",
+  //     "number": 18,
+  //     "color": "0XffFFFFFF"
+  //   }
+  // ];
 
-  // List<Map<String, Object>> _sections = [];
-  List<Map<String, Object>> _foundSections = [];
+  List<MainSection> _sections = [];
+  List<MainSection> _foundSections = [];
 
   @override
   void initState() {
-    _foundSections = List.from(_sections);
+    Provider.of<SongStateProvider>(context, listen: false)
+        .getMainSectons()
+        .then((value) {
+      _sections = List.from(value);
+      _foundSections = List.from(value);
+    });
     super.initState();
   }
 
@@ -147,13 +152,13 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _filter(String enteredKeyword) {
-    List<Map<String, Object>> results = [];
+    List<MainSection> results = [];
 
     if (enteredKeyword.isEmpty) {
       results = List.from(_sections);
     } else {
       results = _sections
-          .where((section) => section["title"]
+          .where((section) => section.sectionTitle
               .toString()
               .toLowerCase()
               .contains(enteredKeyword.toLowerCase()))
@@ -162,16 +167,14 @@ class _HomePageState extends State<HomePage> {
 
     setState(() {
       _foundSections = List.from(results);
+      print("length: " + _foundSections.length.toString());
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final state = Provider.of<GlobalStateProvider>(context);
-    final sectionState = Provider.of<SongStateProvider>(context, listen: false);
-    sectionState.getMainSectons().then((value) {
-      print("length: " + value.length.toString());
-    });
+
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
@@ -221,9 +224,9 @@ class _HomePageState extends State<HomePage> {
                         itemCount: _foundSections.length,
                         itemBuilder: (context, index) {
                           final cardBackgroundColor = int.parse(
-                              _foundSections[index]["color"].toString());
+                              _foundSections[index].bannerColor.toString());
                           return Card(
-                            key: ValueKey(_foundSections[index]["id"]),
+                            key: ValueKey(_foundSections[index].sectionId),
                             color: Color(cardBackgroundColor),
                             child: Container(
                               margin: EdgeInsets.only(
@@ -237,7 +240,7 @@ class _HomePageState extends State<HomePage> {
                                     MaterialPageRoute(
                                       builder: (context) => SubPartPage(
                                         mainTitle: _foundSections[index]
-                                                ["title"]
+                                            .sectionId
                                             .toString(),
                                         mainColor: cardBackgroundColor,
                                       ),
@@ -246,7 +249,9 @@ class _HomePageState extends State<HomePage> {
                                 },
                                 child: ListTile(
                                   leading: Text(
-                                    _foundSections[index]["title"].toString(),
+                                    _foundSections[index]
+                                        .sectionTitle
+                                        .toString(),
                                     style: TextStyle(
                                       fontSize: state.customFontSize,
                                     ),
@@ -263,8 +268,7 @@ class _HomePageState extends State<HomePage> {
                                         ),
                                       ),
                                       Text(
-                                        _foundSections[index]["number"]
-                                            .toString(),
+                                        _foundSections[index].number.toString(),
                                         style: TextStyle(
                                           fontSize: state.customFontSize,
                                         ),

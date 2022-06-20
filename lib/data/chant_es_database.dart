@@ -106,23 +106,23 @@ class ChantEsDatabase {
 
   static Future<List<MainSection>> getMainSections() async {
     Database? db = await instance.database;
-    print(db);
     List<Map<String, dynamic>> results = await db!.rawQuery('''
      SELECT * FROM $_table_main_section
     ''');
+    // var res = await db!.rawQuery('''
+    //  DELETE  FROM $_table_main_section WHERE sectionId = ''
+    // ''');
     List<MainSection> mainSections = [];
 
+    // if (res.isEmpty) {
+    //   print("object...");
+    // }
     if (results.isNotEmpty) {
       results.forEach((result) {
-        print(result['sectionId'].runtimeType);
-        print(result['sectionTitle']);
-        // MainSection mainSection = MainSection.fromJson(result);
-        // mainSections.add(mainSection);
+        MainSection mainSection = MainSection.fromJson(result);
+        mainSections.add(mainSection);
       });
     }
-    mainSections.forEach((element) {
-      print(element.sectionTitle);
-    });
     return mainSections;
   }
 
