@@ -41,11 +41,8 @@ class MainSection {
       );
 
   factory MainSection.fromJson(Map<String, dynamic> json) {
-    print("type: ${json["sectionId"].runtimeType}");
     return MainSection(
-      sectionId: json["sectionId"].runtimeType == int
-          ? json["sectionId"]
-          : int.parse(json["sectionId"].toString()),
+      sectionId: json["sectionId"],
       sectionTitle: json["sectionTitle"],
       number: json["number"],
       bannerColor: json["bannerColor"],

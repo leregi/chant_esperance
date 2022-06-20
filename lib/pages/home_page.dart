@@ -4,10 +4,12 @@ import 'dart:convert';
 
 import 'package:chant_esperance/pages/sub_part_page.dart';
 import 'package:chant_esperance/states/global_state_provider.dart';
+import 'package:chant_esperance/states/song_state_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../data/chant_es_database.dart';
+import '../data/models/main_section.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -129,12 +131,12 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void didChangeDependencies() {
-    readJson();
+    print("test...");
     super.didChangeDependencies();
   }
 
   Future<void> readJson() async {
-    await ChantEsDatabase.getMainSections();
+    List<MainSection?> m = await ChantEsDatabase.getMainSections();
     await ChantEsDatabase.getSubSections();
     // final String response =
     //     await rootBundle.loadString('assets/chant_ES/section.json');
@@ -166,6 +168,10 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final state = Provider.of<GlobalStateProvider>(context);
+    final sectionState = Provider.of<SongStateProvider>(context, listen: false);
+    sectionState.getMainSectons().then((value) {
+      print("length: " + value.length.toString());
+    });
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(

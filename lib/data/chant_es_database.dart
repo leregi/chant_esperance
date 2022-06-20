@@ -71,7 +71,7 @@ class ChantEsDatabase {
   Future onCreate(Database db, int version) async {
     await db.execute('''
           CREATE TABLE mainsection (
-            sectionId INTEGER,
+            sectionId INTEGER NOT NULL,
             sectionTitle STRING NOT NULL,
             number INTEGER NOT NULL,
             bannerColor STRING NOT NULL,
@@ -81,7 +81,7 @@ class ChantEsDatabase {
 
     await db.execute('''
           CREATE TABLE subsection (
-            subSectionId INTEGER,
+            subSectionId INTEGER NOT NULL,
             number INTEGER NOT NULL,
             title STRING NOT NULL,
             sectionId INTEGER NOT NULL, 
@@ -104,7 +104,7 @@ class ChantEsDatabase {
   //   await _database?.transaction((txn) async => null);
   // }
 
-  static Future<List<MainSection?>> getMainSections() async {
+  static Future<List<MainSection>> getMainSections() async {
     Database? db = await instance.database;
     print(db);
     List<Map<String, dynamic>> results = await db!.rawQuery('''
@@ -113,10 +113,12 @@ class ChantEsDatabase {
     List<MainSection> mainSections = [];
 
     if (results.isNotEmpty) {
-      for (var result in results) {
-        MainSection mainSection = MainSection.fromJson(result);
-        mainSections.add(mainSection);
-      }
+      results.forEach((result) {
+        print(result['sectionId'].runtimeType);
+        print(result['sectionTitle']);
+        // MainSection mainSection = MainSection.fromJson(result);
+        // mainSections.add(mainSection);
+      });
     }
     mainSections.forEach((element) {
       print(element.sectionTitle);
