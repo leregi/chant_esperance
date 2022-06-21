@@ -129,21 +129,41 @@ class ChantEsDatabase {
   static Future<List<SubSection>> getSubSections() async {
     Database? db = await instance.database;
 
+    // List<Map<String, dynamic>> results = await db!.rawQuery('''
+    //  SELECT * FROM $_table_sub_section
+    // ''');
     List<Map<String, dynamic>> results = await db!.rawQuery('''
-     SELECT * FROM $_table_main_section
+    SELECT subSectionId, ms.sectionId ,ms.sectionTitle, 
+    sub_section.number, title, text, is_favorite
+    from $_table_sub_section
+    LEFT JOIN $_table_main_section as ms on  sub_section.sectionId= ms.sectionId 
     ''');
     List<SubSection> subSections = [];
+    // print(results.length);
+    // for (var i = 1; i < results.length; i++) {
+    //   print(results[i]['title']);
+    //   print(results[i]['sectionTitle']);
+    //   print("number: " + results[i]['number'].toString());
+    //   print("is_favorite: " + results[i]['is_favorite'].toString());
 
+    // print(i);
+    // await db.rawQuery('''
+    //    UPDATE $_table_sub_section
+    //    SET subSectionID = $i
+    //    WHERE number IS NOT NULL
+    //  ''');
+    // }
+    print(results.length);
     if (results.isNotEmpty) {
       for (var result in results) {
-        SubSection subSection = SubSection.fromJson(result);
-        subSections.add(subSection);
+        // print(result['subSectionID']);
+        // SubSection subSection = SubSection.fromJson(result);
+        // subSections.add(subSection);
       }
     }
-    print("inside sub section");
-    subSections.forEach((element) {
-      print(element);
-    });
+    // subSections.forEach((element) {
+    //   print(element);
+    // });
     return subSections;
   }
 }

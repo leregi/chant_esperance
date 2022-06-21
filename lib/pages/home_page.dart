@@ -136,7 +136,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void didChangeDependencies() {
-    print("test...");
     super.didChangeDependencies();
   }
 
@@ -174,6 +173,9 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final state = Provider.of<GlobalStateProvider>(context);
+    final sSectionState =
+        Provider.of<SongStateProvider>(context, listen: false);
+    sSectionState.getSubSectons().then((value) => null);
 
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
