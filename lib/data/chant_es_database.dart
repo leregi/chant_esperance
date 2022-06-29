@@ -129,15 +129,15 @@ class ChantEsDatabase {
   static Future<List<SubSection>> getSubSections() async {
     Database? db = await instance.database;
 
-    // List<Map<String, dynamic>> results = await db!.rawQuery('''
-    //  SELECT * FROM $_table_sub_section
-    // ''');
     List<Map<String, dynamic>> results = await db!.rawQuery('''
-    SELECT subSectionId, ms.sectionId ,ms.sectionTitle, 
-    sub_section.number, title, text, is_favorite
-    from $_table_sub_section
-    LEFT JOIN $_table_main_section as ms on  sub_section.sectionId= ms.sectionId 
+     SELECT * FROM $_table_sub_section
     ''');
+    // List<Map<String, dynamic>> results = await db!.rawQuery('''
+    // SELECT subSectionId, ms.sectionId ,ms.sectionTitle,
+    // sub_section.number, title, text, is_favorite
+    // from $_table_sub_section
+    // LEFT JOIN $_table_main_section as ms on  sub_section.sectionId= ms.sectionId
+    // ''');
     List<SubSection> subSections = [];
     // print(results.length);
     // for (var i = 1; i < results.length; i++) {
@@ -156,7 +156,11 @@ class ChantEsDatabase {
     print(results.length);
     if (results.isNotEmpty) {
       for (var result in results) {
-        // print(result['subSectionID']);
+        // print("subSectionId: " + result['subSectionId'].toString());
+        // print("sectionId: " + result['sectionId'].toString());
+        // print("title: " + result['title']);
+        // print("isFavorite: " + result['is_favorite'].toString());
+        // print(result['text'].toString());
         // SubSection subSection = SubSection.fromJson(result);
         // subSections.add(subSection);
       }
