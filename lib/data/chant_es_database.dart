@@ -138,14 +138,6 @@ class ChantEsDatabase {
     LEFT JOIN $_table_main_section as ms on  sub_section.sectionId= ms.sectionId
     ''');
     List<SubSection> subSections = [];
-    // print(results.length);
-    // for (var i = 1; i < results.length; i++) {
-    //   print(results[i]['title']);
-    //   print(results[i]['sectionTitle']);
-    //   print("number: " + results[i]['number'].toString());
-    //   print("is_favorite: " + results[i]['is_favorite'].toString());
-
-    // print(i);
     // await db.rawQuery('''
     //    UPDATE $_table_sub_section
     //    SET subSectionID = $i
@@ -167,9 +159,35 @@ class ChantEsDatabase {
         subSections.add(subSection);
       }
     }
-    // subSections.forEach((element) {
-    //   print(element);
-    // });
+    return subSections;
+  }
+
+  static Future<void> makeSongFavorite(var subSectionId) async {
+    Database? db = await instance.database;
+    int isFavorite = 1;
+
+    await db?.rawQuery('''
+       UPDATE $_table_sub_section
+       SET is_favorite = $isFavorite
+       WHERE subSectionId = $subSectionId 
+     ''');
+  }
+
+  static Future<List<SubSection>> getFavoriteSong() async {
+    Database? db = await instance.database;
+    List<Map<String, dynamic>> results = await db!.rawQuery('''
+     SELECT * FROM $_table_sub_section
+     WHERE is_favorite = 1
+    ''');
+
+    List<SubSection> subSections = [];
+    if (results.isNotEmpty) {
+      for (var result in results) {
+        SubSection subSection = SubSection.fromJson(result);
+        subSections.add(subSection);
+      }
+    }
+
     return subSections;
   }
 }

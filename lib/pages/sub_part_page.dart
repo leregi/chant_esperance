@@ -127,7 +127,12 @@ class _SubPartPageState extends State<SubPartPage> {
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                        builder: (context) => SongPage(),
+                                        builder: (context) => SongPage(
+                                          songTitle:
+                                              _foundSections[index].title,
+                                          songText: _foundSections[index].text,
+                                          pageColor: widget.mainColor,
+                                        ),
                                       ),
                                     );
                                   },
