@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 
 import '../data/chant_es_database.dart';
 import '../data/models/main_section.dart';
+import '../data/models/sub_section.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -123,6 +124,8 @@ class _HomePageState extends State<HomePage> {
   List<MainSection> _sections = [];
   List<MainSection> _foundSections = [];
 
+  List<SubSection> _subSections = [];
+
   @override
   void initState() {
     Provider.of<SongStateProvider>(context, listen: false)
@@ -130,6 +133,11 @@ class _HomePageState extends State<HomePage> {
         .then((value) {
       _sections = List.from(value);
       _foundSections = List.from(value);
+    });
+    Provider.of<SongStateProvider>(context, listen: false)
+        .getSubSectons()
+        .then((value) {
+      _subSections = List.from(value);
     });
     super.initState();
   }
@@ -148,6 +156,12 @@ class _HomePageState extends State<HomePage> {
     // setState(() {
     //   _sections = data["sections"];
     // });
+  }
+
+  List<SubSection> getSubSectionById(var id) {
+    final results = _subSections.where((s) => s.sectionId == id).toList();
+
+    return results;
   }
 
   void _filter(String enteredKeyword) {
@@ -172,11 +186,8 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    print("inside home build");
     final state = Provider.of<GlobalStateProvider>(context);
-    final sSectionState =
-        Provider.of<SongStateProvider>(context, listen: false);
-    sSectionState.getSubSectons().then((value) => null);
-
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
@@ -227,8 +238,9 @@ class _HomePageState extends State<HomePage> {
                         itemBuilder: (context, index) {
                           final cardBackgroundColor = int.parse(
                               _foundSections[index].bannerColor.toString());
+                          final secId = _foundSections[index].sectionId;
                           return Card(
-                            key: ValueKey(_foundSections[index].sectionId),
+                            key: ValueKey(secId),
                             color: Color(cardBackgroundColor),
                             child: Container(
                               margin: EdgeInsets.only(
@@ -245,6 +257,7 @@ class _HomePageState extends State<HomePage> {
                                             .sectionId
                                             .toString(),
                                         mainColor: cardBackgroundColor,
+                                        subSection: getSubSectionById(secId),
                                       ),
                                     ),
                                   );

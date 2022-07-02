@@ -1,14 +1,19 @@
 // ignore_for_file: prefer_typing_uninitialized_variables, prefer_const_constructors, avoid_unnecessary_containers
 
+import 'package:chant_esperance/data/models/sub_section.dart';
 import 'package:chant_esperance/pages/song_page.dart';
 import 'package:flutter/material.dart';
 
 class SubPartPage extends StatefulWidget {
   final String mainTitle;
   final int mainColor;
-  const SubPartPage(
-      {Key? key, required this.mainTitle, required this.mainColor})
-      : super(key: key);
+  final List<SubSection> subSection;
+  const SubPartPage({
+    Key? key,
+    required this.mainTitle,
+    required this.mainColor,
+    required this.subSection,
+  }) : super(key: key);
 
   @override
   _SubPartPageState createState() => _SubPartPageState();
@@ -33,11 +38,11 @@ class _SubPartPageState extends State<SubPartPage> {
     {"id": 10, "title": "L'ombre du Reveil Creole", "number": 10, "verset": 5}
   ];
 
-  List<Map<String, Object>> _foundSections = [];
+  List<SubSection> _foundSections = [];
 
   @override
   void initState() {
-    _foundSections = List.from(_sections);
+    _foundSections = List.from(widget.subSection);
     super.initState();
   }
 
@@ -109,7 +114,7 @@ class _SubPartPageState extends State<SubPartPage> {
                     ? ListView.builder(
                         itemCount: _foundSections.length,
                         itemBuilder: (context, index) => Card(
-                              key: ValueKey(_foundSections[index]["id"]),
+                              key: ValueKey(_foundSections[index].subSectionId),
                               color: Color(widget.mainColor),
                               child: Container(
                                 margin: EdgeInsets.only(
@@ -132,9 +137,11 @@ class _SubPartPageState extends State<SubPartPage> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(_foundSections[index]["number"]
+                                        Text(_foundSections[index]
+                                            .number
                                             .toString()),
-                                        Text(_foundSections[index]["title"]
+                                        Text(_foundSections[index]
+                                            .title
                                             .toString()),
                                       ],
                                     ),
@@ -145,7 +152,8 @@ class _SubPartPageState extends State<SubPartPage> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text("Couplets"),
-                                        Text(_foundSections[index]["number"]
+                                        Text(_foundSections[index]
+                                            .number
                                             .toString())
                                       ],
                                     ),

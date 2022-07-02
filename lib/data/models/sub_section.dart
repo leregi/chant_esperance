@@ -2,7 +2,7 @@
 //
 //     final subSection = subSectionFromJson(jsonString);
 
-// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: non_constant_identifier_names, prefer_typing_uninitialized_variables
 
 import 'package:meta/meta.dart';
 import 'dart:convert';
@@ -16,56 +16,51 @@ String subSectionToJson(List<SubSection> data) =>
 class SubSection {
   SubSection(
       {required this.subSectionId,
-      required this.sectionId,
-      required this.sectionTitle,
       required this.number,
       required this.title,
       required this.text,
+      required this.sectionId,
       required this.isFavorite});
 
-  int subSectionId;
-  int sectionId;
-  String sectionTitle;
-  String number;
+  var subSectionId;
+  var number;
   String title;
   String text;
-  int isFavorite;
+  var sectionId;
+  var isFavorite;
 
   SubSection copyWith(
-          {int? subSectionId,
+          {var subSectionId,
           int? sectionId,
           String? sectionTitle,
-          String? number,
+          var number,
           String? title,
           String? text,
-          int? isFavorite}) =>
+          var isFavorite}) =>
       SubSection(
         subSectionId: subSectionId ?? this.subSectionId,
-        sectionId: sectionId ?? this.sectionId,
-        sectionTitle: sectionTitle ?? this.sectionTitle,
         number: number ?? this.number,
         title: title ?? this.title,
         text: text ?? this.text,
+        sectionId: sectionId ?? this.sectionId,
         isFavorite: isFavorite ?? this.isFavorite,
       );
 
   factory SubSection.fromJson(Map<String, dynamic> json) => SubSection(
         subSectionId: json["subSectionId"],
-        sectionId: json["sectionId"],
-        sectionTitle: json["sectionTitle"],
         number: json["number"],
-        title: json["title"],
+        title: json["title"].toString(),
         text: json["text"],
-        isFavorite: json["isFavorite"],
+        sectionId: json["sectionId"],
+        isFavorite: json["is_favorite"],
       );
 
   Map<String, dynamic> toJson() => {
         "sub_section_id": subSectionId,
-        "section_id": sectionId,
-        "sectionTitle": sectionTitle,
         "number": number,
         "title": title,
         "text": text,
+        "section_id": sectionId,
         "is_favorite": isFavorite,
       };
 }
