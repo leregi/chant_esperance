@@ -20,28 +20,29 @@ class SubPartPage extends StatefulWidget {
 }
 
 class _SubPartPageState extends State<SubPartPage> {
-  final _sections = [
-    {"id": 1, "title": "Chant d'Esperance", "number": 1, "verset": 5},
-    {"id": 2, "title": "Melodies Joyeuses Francais", "number": 2, "verset": 4},
-    {"id": 3, "title": "Melodies Joyeuses Creole", "number": 3, "verset": 5},
-    {"id": 4, "title": "Reveillons Nous Francais", "number": 4, "verset": 3},
-    {"id": 5, "title": "Reveillons Nous Creole", "number": 5, "verset": 6},
-    {"id": 6, "title": "Reveillons Nous Chretiens", "number": 6, "verset": 4},
-    {
-      "id": 7,
-      "title": "Haiti Chante avec Radio Lumiere",
-      "number": 7,
-      "verset": 8
-    },
-    {"id": 8, "title": "Echo Des Elus", "number": 8, "verset": 5},
-    {"id": 9, "title": "L'ombre du Reveil", "number": 9, "verset": 3},
-    {"id": 10, "title": "L'ombre du Reveil Creole", "number": 10, "verset": 5}
-  ];
-
+  // final _sections = [
+  //   {"id": 1, "title": "Chant d'Esperance", "number": 1, "verset": 5},
+  //   {"id": 2, "title": "Melodies Joyeuses Francais", "number": 2, "verset": 4},
+  //   {"id": 3, "title": "Melodies Joyeuses Creole", "number": 3, "verset": 5},
+  //   {"id": 4, "title": "Reveillons Nous Francais", "number": 4, "verset": 3},
+  //   {"id": 5, "title": "Reveillons Nous Creole", "number": 5, "verset": 6},
+  //   {"id": 6, "title": "Reveillons Nous Chretiens", "number": 6, "verset": 4},
+  //   {
+  //     "id": 7,
+  //     "title": "Haiti Chante avec Radio Lumiere",
+  //     "number": 7,
+  //     "verset": 8
+  //   },
+  //   {"id": 8, "title": "Echo Des Elus", "number": 8, "verset": 5},
+  //   {"id": 9, "title": "L'ombre du Reveil", "number": 9, "verset": 3},
+  //   {"id": 10, "title": "L'ombre du Reveil Creole", "number": 10, "verset": 5}
+  // ];
+  List<SubSection> _sections = [];
   List<SubSection> _foundSections = [];
 
   @override
   void initState() {
+    _sections = List.from(widget.subSection);
     _foundSections = List.from(widget.subSection);
     super.initState();
   }
@@ -53,13 +54,13 @@ class _SubPartPageState extends State<SubPartPage> {
   }
 
   void _filter(String enteredKeyword) {
-    List<Map<String, Object>> results = [];
+    List<SubSection> results = [];
 
     if (enteredKeyword.isEmpty) {
       results = List.from(_sections);
     } else {
       results = _sections
-          .where((section) => section["title"]
+          .where((section) => section.title
               .toString()
               .toLowerCase()
               .contains(enteredKeyword.toLowerCase()))
