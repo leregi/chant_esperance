@@ -160,7 +160,6 @@ class _HomePageState extends State<HomePage> {
 
   List<SubSection> getSubSectionById(var id) {
     final results = _subSections.where((s) => s.sectionId == id).toList();
-
     return results;
   }
 
@@ -180,7 +179,6 @@ class _HomePageState extends State<HomePage> {
 
     setState(() {
       _foundSections = List.from(results);
-      print("length: " + _foundSections.length.toString());
     });
   }
 
@@ -188,6 +186,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     print("inside home build");
     final state = Provider.of<GlobalStateProvider>(context);
+    final songState = Provider.of<SongStateProvider>(context);
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(

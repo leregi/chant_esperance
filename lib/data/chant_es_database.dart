@@ -2,11 +2,11 @@
 
 import 'dart:async';
 import 'dart:io';
+import 'package:chant_esperance/data/models/favorite_song.dart';
 import 'package:chant_esperance/data/models/main_section.dart';
 import 'package:chant_esperance/data/models/sub_section.dart';
 import 'package:flutter/services.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart';
 
 class ChantEsDatabase {
@@ -150,7 +150,7 @@ class ChantEsDatabase {
         // print("subSectionId: " + result['subSectionId'].runtimeType.toString());
         // print("sectionId: " + result['sectionId'].toString());
         if (result['subSectionId'].runtimeType == String) {
-          // print(result['subSectionId']);
+          print(result['sectionTilte']);
           print("title: " + result['title'].toString());
         }
         // print("isFavorite: " + result['is_favorite'].toString());
@@ -173,21 +173,26 @@ class ChantEsDatabase {
      ''');
   }
 
-  static Future<List<SubSection>> getFavoriteSong() async {
+  static Future<List<FavoriteSong>> getFavoriteSong() async {
     Database? db = await instance.database;
+    int isFavorite = 1;
     List<Map<String, dynamic>> results = await db!.rawQuery('''
-     SELECT * FROM $_table_sub_section
-     WHERE is_favorite = 1
+     SELECT subSectionId, title, is_favorite, main_section.sectionTitle  FROM $_table_sub_section
+     LEFT JOIN $_table_main_section  on sub_section.sectionId = main_section.sectionId
+     WHERE is_favorite = $isFavorite 
     ''');
 
-    List<SubSection> subSections = [];
+    List<FavoriteSong> favoriteSongs = [];
     if (results.isNotEmpty) {
       for (var result in results) {
-        SubSection subSection = SubSection.fromJson(result);
-        subSections.add(subSection);
+        // print(result['sectionTitle']);
+        // print(result['title']);
+        // print(result['text'].toString());
+        FavoriteSong favoriteSong = FavoriteSong.fromJson(result);
+        favoriteSongs.add(favoriteSong);
       }
     }
 
-    return subSections;
+    return favoriteSongs;
   }
 }

@@ -1,4 +1,5 @@
 import 'package:chant_esperance/data/chant_es_database.dart';
+import 'package:chant_esperance/data/models/favorite_song.dart';
 import 'package:chant_esperance/data/models/main_section.dart';
 import 'package:chant_esperance/data/models/sub_section.dart';
 import 'package:flutter/cupertino.dart';
@@ -30,5 +31,14 @@ class SongStateProvider with ChangeNotifier {
   Future<void> _loadSubSections(List<SubSection> ss) async {
     this._subSections = List.from(ss);
     notifyListeners();
+  }
+
+  Future<List<FavoriteSong>> getFavoriteSongs() async {
+    final favorites = await ChantEsDatabase.getFavoriteSong().then((f) => f);
+    return favorites;
+  }
+
+  Future<void> makeSongFavorite(var id) async {
+    await ChantEsDatabase.makeSongFavorite(id);
   }
 }

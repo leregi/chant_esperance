@@ -1,6 +1,9 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'package:chant_esperance/data/models/sub_section.dart';
+import 'package:chant_esperance/states/song_state_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SongPage extends StatefulWidget {
   final String songTitle;
@@ -42,8 +45,12 @@ class _SongPageState extends State<SongPage> {
                 children: [
                   InkWell(
                     onTap: () {
-                      setState(() {
-                        isFavorite = !isFavorite;
+                      Provider.of<SongStateProvider>(context, listen: false)
+                          .makeSongFavorite(1)
+                          .then((_) {
+                        setState(() {
+                          isFavorite = !isFavorite;
+                        });
                       });
                     },
                     child: Icon(Icons.favorite,
