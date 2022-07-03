@@ -1,11 +1,12 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:chant_esperance/data/models/sub_section.dart';
 import 'package:chant_esperance/states/song_state_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 class SongPage extends StatefulWidget {
+  final int songSubSectionId;
   final String songTitle;
   final String songText;
   final int pageColor;
@@ -13,7 +14,8 @@ class SongPage extends StatefulWidget {
       {Key? key,
       required this.songText,
       required this.songTitle,
-      required this.pageColor})
+      required this.pageColor,
+      required this.songSubSectionId})
       : super(key: key);
 
   @override
@@ -30,6 +32,7 @@ class _SongPageState extends State<SongPage> {
 
   @override
   Widget build(BuildContext context) {
+    print("ss: " + widget.songSubSectionId.toString());
     return Scaffold(
       appBar: AppBar(
           title: Text(widget.songTitle),
@@ -46,7 +49,7 @@ class _SongPageState extends State<SongPage> {
                   InkWell(
                     onTap: () {
                       Provider.of<SongStateProvider>(context, listen: false)
-                          .makeSongFavorite(1)
+                          .makeSongFavorite(widget.songSubSectionId)
                           .then((_) {
                         setState(() {
                           isFavorite = !isFavorite;
@@ -55,18 +58,53 @@ class _SongPageState extends State<SongPage> {
                     },
                     child: Icon(Icons.favorite,
                         color: isFavorite == false
-                            ? Colors.white
+                            ? Color.fromARGB(255, 161, 211, 252)
                             : Colors.lightBlue),
                   ),
                   SizedBox(
                     width: 15.0,
                   ),
-                  Icon(Icons.share),
+                  InkWell(
+                    onTap: () => _onShare(context),
+                    child: Icon(
+                      Icons.share,
+                      color: Color.fromARGB(255, 161, 211, 252),
+                    ),
+                  ),
                 ],
               ),
             ),
           ]),
       body: SingleChildScrollView(child: Center(child: Text(widget.songText))),
     );
+  }
+
+  void _onShare(BuildContext context) async {
+    final subject = widget.songTitle;
+    final text = widget.songText;
+    // final shareUrl = widget.post.link;
+
+    final RenderBox box = context.findRenderObject() as RenderBox;
+
+    //  await Share.share(text)
+    await Share.share(text,
+        subject: subject,
+        sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
+
+    // final urls = {
+    //   SocialMedia.facebook:
+    //       'https://www.facebook.com/sharer/sharer.php?u=$shareUrl&t=$text',
+    //   SocialMedia.twiter:
+    //       'htpps://twiter.com/intent/tweet?url=$shareUrl&text=$text',
+    //   SocialMedia.linkedin:
+    //       'https://www.linkedin.com/shareArticle?mini=true&url=$shareUrl&title=$subject',
+    //   SocialMedia.whatsapp: 'https://api.whatsapp.com/send?text$text$shareUrl'
+    // };
+
+    // final url = urls[socialPlatform]!;
+
+    // if (await canLaunch(url)) {
+    //   await launch(url);
+    // }
   }
 }

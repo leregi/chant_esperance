@@ -128,6 +128,9 @@ class _SubPartPageState extends State<SubPartPage> {
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) => SongPage(
+                                          songSubSectionId:
+                                              _foundSections[index]
+                                                  .subSectionId,
                                           songTitle:
                                               _foundSections[index].title,
                                           songText: _foundSections[index].text,

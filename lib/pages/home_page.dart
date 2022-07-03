@@ -252,9 +252,8 @@ class _HomePageState extends State<HomePage> {
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => SubPartPage(
-                                        mainTitle: _foundSections[index]
-                                            .sectionId
-                                            .toString(),
+                                        mainTitle:
+                                            _foundSections[index].sectionTitle,
                                         mainColor: cardBackgroundColor,
                                         subSection: getSubSectionById(secId),
                                       ),
