@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../states/global_state_provider.dart';
+
 class SongPage extends StatefulWidget {
   final int songSubSectionId;
   final String songTitle;
@@ -32,6 +34,7 @@ class _SongPageState extends State<SongPage> {
 
   @override
   Widget build(BuildContext context) {
+    final state = Provider.of<GlobalStateProvider>(context);
     print("ss: " + widget.songSubSectionId.toString());
     return Scaffold(
       appBar: AppBar(
@@ -75,7 +78,14 @@ class _SongPageState extends State<SongPage> {
               ),
             ),
           ]),
-      body: SingleChildScrollView(child: Center(child: Text(widget.songText))),
+      body: SingleChildScrollView(
+        child: Center(
+          child: Text(
+            widget.songText,
+            style: TextStyle(fontSize: state.customFontSize),
+          ),
+        ),
+      ),
     );
   }
 

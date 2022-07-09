@@ -4,7 +4,6 @@ import 'package:chant_esperance/data/models/favorite_song.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../data/models/sub_section.dart';
 import '../states/song_state_provider.dart';
 
 class FavoritePage extends StatefulWidget {
@@ -28,11 +27,6 @@ class _FavoritePageState extends State<FavoritePage> {
 
   @override
   Widget build(BuildContext context) {
-    final favorites = Provider.of<SongStateProvider>(context, listen: false)
-        .getFavoriteSongs()
-        .then(
-          (value) => value,
-        );
     return Scaffold(
       appBar: AppBar(
         title: Text("Chants Favoris"),
@@ -61,6 +55,11 @@ class _FavoritePageState extends State<FavoritePage> {
   Widget favoriteCard(
       BuildContext context, int index, List<FavoriteSong> favorite) {
     double screenWidth = MediaQuery.of(context).size.width;
+    final favorites = Provider.of<SongStateProvider>(context, listen: true)
+        .getFavoriteSongs()
+        .then(
+          (value) => value,
+        );
     return Container(
       padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
       margin: EdgeInsets.only(

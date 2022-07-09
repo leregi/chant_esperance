@@ -3,6 +3,9 @@
 import 'package:chant_esperance/data/models/sub_section.dart';
 import 'package:chant_esperance/pages/song_page.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../states/global_state_provider.dart';
 
 class SubPartPage extends StatefulWidget {
   final String mainTitle;
@@ -74,6 +77,8 @@ class _SubPartPageState extends State<SubPartPage> {
 
   @override
   Widget build(BuildContext context) {
+    final customFontSize =
+        Provider.of<GlobalStateProvider>(context).customFontSize;
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
@@ -103,6 +108,9 @@ class _SubPartPageState extends State<SubPartPage> {
                 decoration: const InputDecoration(
                   labelText: "Recherche",
                   prefixIcon: Icon(Icons.search),
+                  // labelStyle: TextStyle(
+                  //   fontSize:,
+                  // ),
                 ),
               ),
             ),
@@ -146,12 +154,21 @@ class _SubPartPageState extends State<SubPartPage> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(_foundSections[index]
-                                            .number
-                                            .toString()),
-                                        Text(_foundSections[index]
-                                            .title
-                                            .toString()),
+                                        Text(
+                                          _foundSections[index]
+                                              .number
+                                              .toString(),
+                                          style: TextStyle(
+                                            fontSize: customFontSize,
+                                          ),
+                                        ),
+                                        Text(
+                                          _foundSections[index]
+                                              .title
+                                              .toString(),
+                                          style: TextStyle(
+                                              fontSize: customFontSize),
+                                        ),
                                       ],
                                     ),
                                     trailing: Column(
@@ -160,10 +177,20 @@ class _SubPartPageState extends State<SubPartPage> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text("Couplets"),
-                                        Text(_foundSections[index]
-                                            .number
-                                            .toString())
+                                        Text(
+                                          "Couplets",
+                                          style: TextStyle(
+                                            fontSize: customFontSize,
+                                          ),
+                                        ),
+                                        Text(
+                                          _foundSections[index]
+                                              .number
+                                              .toString(),
+                                          style: TextStyle(
+                                            fontSize: customFontSize,
+                                          ),
+                                        )
                                       ],
                                     ),
                                   ),
