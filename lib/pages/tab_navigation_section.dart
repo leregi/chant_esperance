@@ -26,7 +26,9 @@ class TabNavigationSection extends StatefulWidget {
 class _TabNavigationSectionState extends State<TabNavigationSection> with SingleTickerProviderStateMixin  {
   late TabController controller;
 
+  @override
   void initState() {
+    super.initState();
       controller=TabController(length: 2, vsync: this);
   }
   @override
@@ -46,7 +48,7 @@ class _TabNavigationSectionState extends State<TabNavigationSection> with Single
           indicatorWeight: 5,
           tabs: <Tab>[
             Tab(text: "Chants",),
-            Tab(text: "Numeros",)
+            Tab(text: "Numéros",)
          ]),
          title: Text(widget.mainTitle),
         centerTitle: true,

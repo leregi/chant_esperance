@@ -44,7 +44,7 @@ dependencies:
 
 
   #share link
-  #url_launcher: ^6.1.4
+  url_launcher: ^6.1.4
   
   #share content
   share_plus: ^4.0.10

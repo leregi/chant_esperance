@@ -71,7 +71,7 @@ class ItemTile extends StatelessWidget {
             border: Border.all(color: Colors.grey)
           ),
           child: Center(
-            child: Text('$itemNo'),
+            child: Text(itemNo),
           ),
     );
   }

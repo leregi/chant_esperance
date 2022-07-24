@@ -24,12 +24,12 @@ class SongStateProvider with ChangeNotifier {
   }
 
   Future<void> _loadMainSections(List<MainSection> ms) async {
-    this._mainSections = List.from(ms);
+    _mainSections = List.from(ms);
     notifyListeners();
   }
 
   Future<void> _loadSubSections(List<SubSection> ss) async {
-    this._subSections = List.from(ss);
+    _subSections = List.from(ss);
     notifyListeners();
   }
 

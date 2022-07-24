@@ -2,7 +2,6 @@
 //
 //     final mainSection = mainSectionFromJson(jsonString);
 
-import 'package:meta/meta.dart';
 import 'dart:convert';
 
 MainSection mainSectionFromJson(String str) =>

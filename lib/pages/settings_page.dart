@@ -1,5 +1,6 @@
 // ignore_for_file: avoid_unnecessary_containers
 
+import 'package:chant_esperance/pages/about_page.dart';
 import 'package:chant_esperance/states/global_state_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -83,7 +84,7 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             Container(
               // margin: const EdgeInsets.only(top: 10.0),
-              padding: const EdgeInsets.only(top: 10.0, bottom: 15.0),
+              padding: const EdgeInsets.only(top: 20.0, bottom: 25.0),
               // ignore: prefer_const_constructors
               decoration: BoxDecoration(
                   border: const Border(
@@ -100,6 +101,13 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
             Container(
+              padding: const EdgeInsets.only(top: 10.0, bottom: 15.0),
+              // ignore: prefer_const_constructors
+              decoration: BoxDecoration(
+                  border: const Border(
+                      bottom: BorderSide(
+                          color: Color.fromARGB(255, 226, 221, 221),
+                          width: 1.0))),
               child: Slider(
                   min: 0.0,
                   max: 25.0,
@@ -114,19 +122,23 @@ class _SettingsPageState extends State<SettingsPage> {
                   }),
             ),
             Container(
-              padding: const EdgeInsets.only(top: 10.0, bottom: 15.0),
+              padding: const EdgeInsets.only(top: 20.0, bottom: 25.0),
               // ignore: prefer_const_constructors
               decoration: BoxDecoration(
                   border: const Border(
                       bottom: BorderSide(
                           color: Color.fromARGB(255, 226, 221, 221),
                           width: 1.0))),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: const [
-                  Text("A propos"),
-                ],
+              child: InkWell(
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context)=> const AboutPage(),),) ,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: const [
+                    Text("À propos"),
+                    Icon(Icons.arrow_forward)
+                  ],
+                ),
               ),
             ),
           ],

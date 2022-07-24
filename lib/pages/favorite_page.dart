@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_unnecessary_containers, prefer_const_constructors
 
 import 'package:chant_esperance/data/models/favorite_song.dart';
+import 'package:chant_esperance/utils/tools.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -55,11 +56,6 @@ class _FavoritePageState extends State<FavoritePage> {
   Widget favoriteCard(
       BuildContext context, int index, List<FavoriteSong> favorite) {
     double screenWidth = MediaQuery.of(context).size.width;
-    final favorites = Provider.of<SongStateProvider>(context, listen: true)
-        .getFavoriteSongs()
-        .then(
-          (value) => value,
-        );
     return Container(
       padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
       margin: EdgeInsets.only(
@@ -94,7 +90,13 @@ class _FavoritePageState extends State<FavoritePage> {
           Container(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
-              children: const [Icon(Icons.favorite), Icon(Icons.share)],
+              children:  [
+                Icon(Icons.favorite), 
+                InkWell(
+                  onTap: () => onShare(context, favorite[index].title, favorite[index].text),
+                  child: Icon(Icons.share)
+                  )
+                ],
             ),
           )
         ],

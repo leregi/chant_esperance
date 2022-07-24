@@ -46,7 +46,6 @@ class ChantEsDatabase {
 
     if (!exists) {
       // Should happen only the first time you launch your application
-      print("Creating new copy from asset");
 
       // Make sure the parent directory exists
       try {
@@ -117,10 +116,10 @@ class ChantEsDatabase {
     //   print("object...");
     // }
     if (results.isNotEmpty) {
-      results.forEach((result) {
+      for (var result in results) {
         MainSection mainSection = MainSection.fromJson(result);
         mainSections.add(mainSection);
-      });
+      }
     }
     return mainSections;
   }
@@ -144,14 +143,11 @@ class ChantEsDatabase {
     //    WHERE number IS NOT NULL
     //  ''');
     // }
-    print(results.length);
     if (results.isNotEmpty) {
       for (var result in results) {
         // print("subSectionId: " + result['subSectionId'].runtimeType.toString());
         // print("sectionId: " + result['sectionId'].toString());
         if (result['subSectionId'].runtimeType == String) {
-          print(result['sectionTilte']);
-          print("title: " + result['title'].toString());
         }
         // print("isFavorite: " + result['is_favorite'].toString());
         // print(result['text'].toString());

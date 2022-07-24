@@ -35,7 +35,6 @@ class _SongPageState extends State<SongPage> {
   @override
   Widget build(BuildContext context) {
     final state = Provider.of<GlobalStateProvider>(context);
-    print("ss: " + widget.songSubSectionId.toString());
     return Scaffold(
       appBar: AppBar(
           title: Text(widget.songTitle),
@@ -68,7 +67,7 @@ class _SongPageState extends State<SongPage> {
                     width: 15.0,
                   ),
                   InkWell(
-                    onTap: () => _onShare(context),
+                    onTap: () => _onShare(context, widget.songTitle, widget.songText),
                     child: Icon(
                       Icons.share,
                       color: Color.fromARGB(255, 161, 211, 252),
@@ -79,19 +78,23 @@ class _SongPageState extends State<SongPage> {
             ),
           ]),
       body: SingleChildScrollView(
-        child: Center(
-          child: Text(
-            widget.songText,
-            style: TextStyle(fontSize: state.customFontSize),
+        child: Container(
+          margin: EdgeInsets.only(top: 30.0),
+          child: Center(
+            child: Text(
+              widget.songText,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: state.customFontSize),
+            ),
           ),
         ),
       ),
     );
   }
 
-  void _onShare(BuildContext context) async {
-    final subject = widget.songTitle;
-    final text = widget.songText;
+  void _onShare(BuildContext context, String songTitle, String songText) async {
+    final subject = songTitle;
+    final text = songText;
     // final shareUrl = widget.post.link;
 
     final RenderBox box = context.findRenderObject() as RenderBox;
