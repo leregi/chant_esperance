@@ -255,6 +255,7 @@ class _HomePageState extends State<HomePage> {
                                       builder: (context) => TabNavigationSection(
                                         mainTitle:  _foundSections[index].sectionTitle,
                                         mainColor: cardBackgroundColor,
+                                        subSection: getSubSectionById(secId),
                                         subPartPage: SubPartPage(
                                         mainTitle:
                                             _foundSections[index].sectionTitle,
