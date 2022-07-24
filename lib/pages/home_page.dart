@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:chant_esperance/pages/sub_part_page.dart';
+import 'package:chant_esperance/pages/tab_navigation_section.dart';
 import 'package:chant_esperance/states/global_state_provider.dart';
 import 'package:chant_esperance/states/song_state_provider.dart';
 import 'package:flutter/material.dart';
@@ -251,11 +252,14 @@ class _HomePageState extends State<HomePage> {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => SubPartPage(
+                                      builder: (context) => TabNavigationSection(
+                                        mainTitle:  _foundSections[index].sectionTitle,
+                                        mainColor: cardBackgroundColor,
+                                        subPartPage: SubPartPage(
                                         mainTitle:
                                             _foundSections[index].sectionTitle,
                                         mainColor: cardBackgroundColor,
-                                        subSection: getSubSectionById(secId),
+                                        subSection: getSubSectionById(secId)),
                                       ),
                                     ),
                                   );

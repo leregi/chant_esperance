@@ -1,0 +1,54 @@
+// ignore_for_file: unnecessary_null_comparison
+
+import 'package:chant_esperance/pages/sub_part_page.dart';
+import 'package:flutter/material.dart';
+
+import '../data/models/sub_section.dart';
+
+class TabNavigationSection extends StatefulWidget {
+  final String mainTitle;
+  final int mainColor;
+  // final List<SubSection> subSection;
+  final SubPartPage subPartPage;
+  const TabNavigationSection({Key? key, required this.subPartPage, required this.mainTitle, required this.mainColor}) : super(key: key);
+
+  @override
+  State<TabNavigationSection> createState() => _TabNavigationSectionState();
+}
+
+class _TabNavigationSectionState extends State<TabNavigationSection> with SingleTickerProviderStateMixin  {
+  late TabController controller;
+
+  void initState() {
+      controller=TabController(length: 2, vsync: this);
+  }
+  @override
+  Widget build(BuildContext context) {
+    // ignore: prefer_conditional_assignment
+    if(controller == null) {
+     controller=TabController(length: 2, vsync: this);
+
+    }
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+         bottom: const TabBar(tabs: <Tab>[
+            Tab(text: "Chants",),
+            Tab(text: "Numeros",)
+         ]),
+         title: Text(widget.mainTitle),
+        centerTitle: true,
+        backgroundColor: Color(widget.mainColor),
+        elevation: 0.0,
+        titleTextStyle:
+            const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+        body: TabBarView(children: <Widget>[
+          widget.subPartPage,
+          Container(child: Center(child: Text("Numeros"),),)
+        ]),
+      ),
+    );
+  }
+}

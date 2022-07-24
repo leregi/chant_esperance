@@ -77,18 +77,13 @@ class _SubPartPageState extends State<SubPartPage> {
 
   @override
   Widget build(BuildContext context) {
+    // if(controller == null) {
+    //   controller=TabController(length: 2, vsync: this);
+    // }
     final customFontSize =
         Provider.of<GlobalStateProvider>(context).customFontSize;
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.mainTitle),
-        centerTitle: true,
-        backgroundColor: Color(widget.mainColor),
-        elevation: 0.0,
-        titleTextStyle:
-            const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-      ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
@@ -114,6 +109,7 @@ class _SubPartPageState extends State<SubPartPage> {
                 ),
               ),
             ),
+            
             const SizedBox(
               height: 20.0,
             ),
