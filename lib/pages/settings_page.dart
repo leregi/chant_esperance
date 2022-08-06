@@ -1,9 +1,11 @@
-// ignore_for_file: avoid_unnecessary_containers
+// ignore_for_file: avoid_unnecessary_containers, deprecated_member_use
 
 import 'package:chant_esperance/pages/about_page.dart';
 import 'package:chant_esperance/states/global_state_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({Key? key}) : super(key: key);
@@ -13,6 +15,11 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
+  String toLaunchTwitter = 'https://twitter.com/uebhhaiti';
+  String toLaunchFacebook = 'https://www.facebook.com/uebh.mission';
+  String toLaunchWebSite = 'http://uebh.org/';
+  // final Uri toLaunch =
+  //       Uri(scheme: 'https', host: 'twitter.com', path: '/uebhhaiti');
   bool _isSwitched = false;
   double _value = 14.0;
 
@@ -32,7 +39,7 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     final state = Provider.of<GlobalStateProvider>(context);
     double screenWidth = MediaQuery.of(context).size.width;
-
+    double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       appBar: AppBar(
         title: const Text("Reglages"),
@@ -43,20 +50,16 @@ class _SettingsPageState extends State<SettingsPage> {
             const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
       ),
       body: Container(
+        height: screenHeight,
         margin: EdgeInsets.only(
             top: screenWidth * 0.05,
             left: screenWidth * 0.03,
             right: screenWidth * 0.03),
-        child: Column(
+        child: Stack(
           children: [
-            Container(
-              // ignore: prefer_const_constructors
-              decoration: BoxDecoration(
-                  border: const Border(
-                      bottom: BorderSide(
-                          color: Color.fromARGB(255, 226, 221, 221),
-                          width: 1.0))),
-              child: Row(
+            Positioned(child: Column(children: [
+              settingItem(
+               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -141,9 +144,100 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
               ),
             ),
+            ],)),
+            Positioned(
+              child: Align(
+                alignment: FractionalOffset.bottomCenter,
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 30.0, left: 10.0, right: 10.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children:  [
+                      iconButton(
+                        toLaunchWebSite,
+                        FontAwesomeIcons.globe,
+                        ),
+                        InkWell(
+                          onTap: () async {
+                            String email = "info@uebh.org";
+                            String subject = "....";
+                            String body = "....";
+                            
+                            String? encodeQueryParameters(Map<String, String> params) {
+                              return params.entries
+                                  .map((MapEntry<String, String> e) =>
+                                      '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
+                                  .join('&');
+                            }
+
+                          final Uri emailUri = Uri(
+                            scheme: 'mailto',
+                            path: email,
+                            query: encodeQueryParameters(<String, String>{
+                              'subject': subject,
+                            }),
+                          );
+
+                          if(await canLaunch(emailUri.toString())) {
+                            await launch(emailUri.toString());
+                          } else {
+                            throw 'No Email app';
+                          }
+
+                          },
+                          child: const FaIcon(
+                            FontAwesomeIcons.envelope,
+                            color: Colors.blue,
+                            size: 50.0,
+                            ),
+                        ),
+                         iconButton(toLaunchTwitter, FontAwesomeIcons.twitter),
+                      
+                        iconButton(
+                          toLaunchFacebook,
+                        FontAwesomeIcons.facebook,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            )
           ],
         ),
       ),
+    );
+  }
+
+
+  Widget settingItem(Widget widget){
+    return  Container(
+              // ignore: prefer_const_constructors
+              decoration: BoxDecoration(
+                  border: const Border(
+                      bottom: BorderSide(
+                          color: Color.fromARGB(255, 226, 221, 221),
+                          width: 1.0))),
+              child: widget
+            );
+  }
+
+  Widget iconButton(String url, IconData iconData) {
+    return InkWell(
+      onTap: () async{
+        
+        if(await canLaunch(url)) {
+          await launch(
+            url,
+            );
+        } else {
+          throw("could not  launch $url");
+        }
+      },
+      child:  FaIcon(
+                iconData,
+                color: Colors.blue,
+                size: 50.0,
+                ),
     );
   }
 }
