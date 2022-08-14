@@ -1,12 +1,14 @@
-// ignore_for_file: prefer_const_constructors
+// ignore_for_file: prefer_const_constructors, unnecessary_this
 
 import 'package:chant_esperance/pages/favorite_page.dart';
 import 'package:chant_esperance/pages/home_page.dart';
 import 'package:chant_esperance/pages/settings_page.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+// import 'package:provider/provider.dart';
 
-import '../states/global_state_provider.dart';
+import 'package:curved_navigation_bar/curved_navigation_bar.dart';
+
+// import '../states/global_state_provider.dart';
 
 class NavScreen extends StatefulWidget {
   const NavScreen({Key? key}) : super(key: key);
@@ -20,42 +22,30 @@ class _NavScreenState extends State<NavScreen> {
   final _screens = [HomePage(), FavoritePage(), SettingsPage()];
   @override
   Widget build(BuildContext context) {
-    final state = Provider.of<GlobalStateProvider>(context);
+    final items = <Widget>[
+      Icon(Icons.home, size: 30.0),
+      Icon(Icons.favorite, size: 30.0),
+      Icon(Icons.settings, size: 30.0)
+    ];
+    // final state = Provider.of<GlobalStateProvider>(context);
     return Scaffold(
-      body: Stack(
-          children: _screens
-              .asMap()
-              .map((i, screen) => MapEntry(
-                  i, Offstage(offstage: _selectedIndex != i, child: screen)))
-              .values
-              .toList()),
-      bottomNavigationBar: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          currentIndex: _selectedIndex,
-          onTap: (i) => setState(() => _selectedIndex = i),
-          selectedFontSize: state.customFontSize,
-          unselectedFontSize: 10.0,
-          items: [
-            BottomNavigationBarItem(
-                icon: Icon(
-                  Icons.home_outlined,
-                  size: state.customFontSize,
-                ),
-                activeIcon: Icon(
-                  Icons.home,
-                  size: state.customFontSize,
-                ),
-                label: "Accueill"),
-            BottomNavigationBarItem(
-                icon: Icon(Icons.favorite_border_outlined,
-                    size: state.customFontSize),
-                activeIcon: Icon(Icons.favorite, size: state.customFontSize),
-                label: "Favoris"),
-            BottomNavigationBarItem(
-                icon: Icon(Icons.settings_outlined, size: state.customFontSize),
-                activeIcon: Icon(Icons.settings, size: state.customFontSize),
-                label: "Parametres")
-          ]),
+      body: _screens[_selectedIndex],
+      bottomNavigationBar: Theme(
+        data: Theme.of(context).copyWith(
+          iconTheme: IconThemeData(color: Colors.white)
+        ),
+        child: CurvedNavigationBar(
+          backgroundColor: Colors.transparent,
+          buttonBackgroundColor: Colors.green,
+          color: Colors.amber,
+          height: 70.0,
+          animationCurve: Curves.easeInOut,
+          animationDuration: Duration(milliseconds: 300),
+          index: _selectedIndex,
+          items: items,
+          onTap: (index) => setState(() => this._selectedIndex = index),
+            ),
+      ),
     );
   }
 }
