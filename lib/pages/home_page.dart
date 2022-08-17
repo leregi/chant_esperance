@@ -8,7 +8,6 @@ import 'package:chant_esperance/states/song_state_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../data/chant_es_database.dart';
 import '../data/models/main_section.dart';
 import '../data/models/sub_section.dart';
 
@@ -147,16 +146,16 @@ class _HomePageState extends State<HomePage> {
     super.didChangeDependencies();
   }
 
-  Future<void> readJson() async {
-    List<MainSection?> m = await ChantEsDatabase.getMainSections();
-    await ChantEsDatabase.getSubSections();
+  // Future<void> readJson() async {
+  //   List<MainSection?> m = await ChantEsDatabase.getMainSections();
+  //   await ChantEsDatabase.getSubSections();
     // final String response =
     //     await rootBundle.loadString('assets/chant_ES/section.json');
     // final data = await json.decode(response);
     // setState(() {
     //   _sections = data["sections"];
     // });
-  }
+  // }
 
   List<SubSection> getSubSectionById(var id) {
     final results = _subSections.where((s) => s.sectionId == id).toList();

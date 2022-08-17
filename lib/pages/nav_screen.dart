@@ -29,15 +29,16 @@ class _NavScreenState extends State<NavScreen> {
     ];
     // final state = Provider.of<GlobalStateProvider>(context);
     return Scaffold(
+      extendBody: true,
       body: _screens[_selectedIndex],
       bottomNavigationBar: Theme(
         data: Theme.of(context).copyWith(
           iconTheme: IconThemeData(color: Colors.white)
         ),
         child: CurvedNavigationBar(
-          backgroundColor: Colors.transparent,
-          buttonBackgroundColor: Colors.green,
           color: Colors.amber,
+          buttonBackgroundColor: Colors.green,
+          backgroundColor: Colors.transparent,
           height: 70.0,
           animationCurve: Curves.easeInOut,
           animationDuration: Duration(milliseconds: 300),

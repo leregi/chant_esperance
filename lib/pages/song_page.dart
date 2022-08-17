@@ -12,12 +12,15 @@ class SongPage extends StatefulWidget {
   final String songTitle;
   final String songText;
   final int pageColor;
+  final Function nextPage;
+  final Function lastPage;
+  
   const SongPage(
       {Key? key,
       required this.songText,
       required this.songTitle,
       required this.pageColor,
-      required this.songSubSectionId})
+      required this.songSubSectionId, required this.nextPage, required this.lastPage})
       : super(key: key);
 
   @override
@@ -36,6 +39,8 @@ class _SongPageState extends State<SongPage> {
   Widget build(BuildContext context) {
     final state = Provider.of<GlobalStateProvider>(context);
     return Scaffold(
+      extendBody: true,
+      backgroundColor: Color(widget.pageColor),
       appBar: AppBar(
           title: Text(widget.songTitle),
           centerTitle: true,
@@ -77,17 +82,41 @@ class _SongPageState extends State<SongPage> {
               ),
             ),
           ]),
-      body: SingleChildScrollView(
-        child: Container(
-          margin: EdgeInsets.only(top: 30.0),
-          child: Center(
-            child: Text(
-              widget.songText,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: state.customFontSize),
+      body: Stack(
+        children:[
+           SingleChildScrollView(
+          child: Container(
+            margin: EdgeInsets.only(top: 30.0),
+            child: Center(
+              child: Text(
+                widget.songText,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: state.customFontSize),
+              ),
             ),
           ),
         ),
+        Align(
+          alignment: Alignment.bottomRight,
+          child: Padding(
+            padding: const EdgeInsets.all(25.0),
+            child: InkWell(
+              onTap: () => widget.nextPage,
+              child: Icon(Icons.arrow_forward),
+            ),
+          ),
+        ),
+        Align(
+          alignment: Alignment.bottomLeft,
+          child: Padding(
+            padding: const EdgeInsets.all(25.0),
+            child: InkWell(
+              onTap: () => widget.lastPage,
+              child: Icon(Icons.arrow_back),
+            ),
+          ),
+        ),
+      ]
       ),
     );
   }

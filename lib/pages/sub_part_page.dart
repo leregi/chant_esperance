@@ -1,7 +1,7 @@
 // ignore_for_file: prefer_typing_uninitialized_variables, prefer_const_constructors, avoid_unnecessary_containers
 
 import 'package:chant_esperance/data/models/sub_section.dart';
-import 'package:chant_esperance/pages/song_page.dart';
+import 'package:chant_esperance/pages/song_page_container.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -131,15 +131,7 @@ class _SubPartPageState extends State<SubPartPage> {
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                        builder: (context) => SongPage(
-                                          songSubSectionId:
-                                              _foundSections[index]
-                                                  .subSectionId,
-                                          songTitle:
-                                              _foundSections[index].title,
-                                          songText: _foundSections[index].text,
-                                          pageColor: widget.mainColor,
-                                        ),
+                                        builder: (context) => SongPageContainer(songPage: _foundSections, mainColor: widget.mainColor,),
                                       ),
                                     );
                                   },

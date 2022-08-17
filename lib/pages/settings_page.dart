@@ -149,7 +149,7 @@ class _SettingsPageState extends State<SettingsPage> {
               child: Align(
                 alignment: FractionalOffset.bottomCenter,
                 child: Container(
-                  margin: const EdgeInsets.only(bottom: 30.0, left: 10.0, right: 10.0),
+                  margin: const EdgeInsets.only(bottom: 100.0, left: 10.0, right: 10.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children:  [
@@ -161,7 +161,7 @@ class _SettingsPageState extends State<SettingsPage> {
                           onTap: () async {
                             String email = "info@uebh.org";
                             String subject = "....";
-                            String body = "....";
+                            // String body = "....";
                             
                             String? encodeQueryParameters(Map<String, String> params) {
                               return params.entries

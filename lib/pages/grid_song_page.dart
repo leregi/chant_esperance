@@ -1,4 +1,4 @@
-import 'package:chant_esperance/pages/song_page.dart';
+import 'package:chant_esperance/pages/song_page_container.dart';
 import 'package:flutter/material.dart';
 
 import '../data/models/sub_section.dart';
@@ -24,15 +24,10 @@ class _GridSongPageState extends State<GridSongPage> {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => SongPage(
-                  songSubSectionId:
-                      widget.subSection[index]
-                          .subSectionId,
-                  songTitle:
-                      widget.subSection[index].title,
-                  songText: widget.subSection[index].text,
-                  pageColor: widget.mainColor,
-                ),
+                builder: (context) => SongPageContainer(
+                  songPage: widget.subSection, 
+                  mainColor: widget.mainColor,
+                  ),
               ),
             );
           },
