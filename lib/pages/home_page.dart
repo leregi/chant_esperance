@@ -196,7 +196,7 @@ class _HomePageState extends State<HomePage> {
                         })
                     : Center(
                         child: const Text(
-                          "No Results",
+                          "Pas de resultat",
                           style: TextStyle(
                             fontSize: 24.0,
                           ),

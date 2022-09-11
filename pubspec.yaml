@@ -106,7 +106,7 @@ flutter:
   fonts:
     - family: FairPlay 
       fonts:
-        - asset: assets/fonts/PlayfairDisplay-Regular.ttf
+        - asset: assets/fonts/PlayfairDisplay-SemiBold.ttf
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

@@ -114,6 +114,8 @@ class _SettingsPageState extends State<SettingsPage> {
               child: Slider(
                   min: 0.0,
                   max: 25.0,
+                  activeColor: Colors.blueGrey,
+                  inactiveColor: Colors.blueGrey,
                   value: state.customFontSize,
                   divisions: 10,
                   label: '${_value.round()}',
@@ -144,64 +146,10 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
               ),
             ),
-            ],)),
-            Positioned(
-              child: Align(
-                alignment: FractionalOffset.bottomCenter,
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 100.0, left: 10.0, right: 10.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children:  [
-                      iconButton(
-                        toLaunchWebSite,
-                        FontAwesomeIcons.globe,
-                        ),
-                        InkWell(
-                          onTap: () async {
-                            String email = "info@uebh.org";
-                            String subject = "....";
-                            // String body = "....";
-                            
-                            String? encodeQueryParameters(Map<String, String> params) {
-                              return params.entries
-                                  .map((MapEntry<String, String> e) =>
-                                      '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
-                                  .join('&');
-                            }
-
-                          final Uri emailUri = Uri(
-                            scheme: 'mailto',
-                            path: email,
-                            query: encodeQueryParameters(<String, String>{
-                              'subject': subject,
-                            }),
-                          );
-
-                          if(await canLaunch(emailUri.toString())) {
-                            await launch(emailUri.toString());
-                          } else {
-                            throw 'No Email app';
-                          }
-
-                          },
-                          child: const FaIcon(
-                            FontAwesomeIcons.envelope,
-                            color: Colors.blue,
-                            size: 50.0,
-                            ),
-                        ),
-                         iconButton(toLaunchTwitter, FontAwesomeIcons.twitter),
-                      
-                        iconButton(
-                          toLaunchFacebook,
-                        FontAwesomeIcons.facebook,
-                        ),
-                    ],
-                  ),
-                ),
-              ),
+            ],
             )
+          ),
+          
           ],
         ),
       ),
@@ -221,23 +169,4 @@ class _SettingsPageState extends State<SettingsPage> {
             );
   }
 
-  Widget iconButton(String url, IconData iconData) {
-    return InkWell(
-      onTap: () async{
-        
-        if(await canLaunch(url)) {
-          await launch(
-            url,
-            );
-        } else {
-          throw("could not  launch $url");
-        }
-      },
-      child:  FaIcon(
-                iconData,
-                color: Colors.blue,
-                size: 50.0,
-                ),
-    );
-  }
 }
