@@ -1,4 +1,4 @@
-// ignore_for_file: non_constant_identifier_names, prefer_const_declarations, unused_field, body_might_complete_normally_nullable
+// ignore_for_file: non_constant_identifier_names, prefer_const_declarations, unused_field, body_might_complete_normally_nullable, depend_on_referenced_packages
 
 import 'dart:async';
 import 'dart:io';
@@ -14,7 +14,7 @@ class ChantEsDatabase {
 
   static final ChantEsDatabase instance = ChantEsDatabase.privateConstructor();
 
-  final _databaseName = 'chant_esperance';
+  final _databaseName = 'chant';
   final _databaseVersion = 1;
   static final _table_main_section = 'main_section';
   static final _table_sub_section = 'sub_section';
@@ -22,7 +22,7 @@ class ChantEsDatabase {
   static Database? _database;
 
   Future<String> databasePath() async {
-    return await rootBundle.loadString('assets/chant_esperance.db');
+    return await rootBundle.loadString('assets/chant.db');
   }
 
   FutureOr<Database?> get database async {
@@ -39,7 +39,7 @@ class ChantEsDatabase {
     // Directory documentsDirectory = await getApplicationDocumentsDirectory();
     // String path = join(documentsDirectory.path, _databaseName);
     var databasesPath = await getDatabasesPath();
-    var path = join(databasesPath, "chants.db");
+    var path = join(databasesPath, "chant.db");
 
 // Check if the database exists
     var exists = await databaseExists(path);
@@ -53,7 +53,7 @@ class ChantEsDatabase {
       } catch (_) {}
 
       // Copy from asset
-      ByteData data = await rootBundle.load(join("assets", "chants.db"));
+      ByteData data = await rootBundle.load(join("assets", "chant.db"));
       List<int> bytes =
           data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
 
@@ -149,6 +149,8 @@ class ChantEsDatabase {
         // print("sectionId: " + result['sectionId'].toString());
         if (result['subSectionId'].runtimeType == String) {
         }
+        // print("subSectionId: " + result['subSectionId'].toString());
+        // print("sectionId: " + result['sectionId'].toString());
         // print("isFavorite: " + result['is_favorite'].toString());
         // print(result['text'].toString());
         SubSection subSection = SubSection.fromJson(result);

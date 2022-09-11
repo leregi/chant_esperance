@@ -25,20 +25,21 @@ class _SongPageContainerState extends State<SongPageContainer> {
   }
   @override
   Widget build(BuildContext context) {
-    // final state = Provider.of<GlobalStateProvider>(context);
-
     return Stack(
       children:[ 
         LiquidSwipe.builder(
         itemCount: widget.songPage.length,
-        itemBuilder: (context, index) =>  SongPage(
+        itemBuilder: (context, index){
+    
+        return SongPage(
           songText: widget.songPage[index].text, 
           songTitle: widget.songPage[index].title, 
           pageColor: widget.mainColor, 
           songSubSectionId: widget.songPage[index].sectionId,
-          nextPage: () => nextPage,
-          lastPage: lastPage,
-          ),
+          // nextPage: (){},
+          // lastPage: (){},
+          );
+        },
         positionSlideIcon: 0.8,
         slideIconWidget: const Icon(Icons.arrow_back_ios),
         onPageChangeCallback: pageChangeCallback,
@@ -55,16 +56,16 @@ class _SongPageContainerState extends State<SongPageContainer> {
   }
 
   nextPage() {
-    liquidController.animateToPage(
-        page: widget.songPage.length - 1, duration: 700);
+    // liquidController.animateToPage(
+    //     page: widget.songPage.length - 1, duration: 700);
   }
 
   lastPage() {
-    liquidController.jumpToPage(
-        page:
-            liquidController.currentPage + 1 > widget.songPage.length - 1
-                ? 0
-                : liquidController.currentPage + 1);
+    // liquidController.jumpToPage(
+    //     page:
+    //         liquidController.currentPage + 1 > widget.songPage.length - 1
+    //             ? 0
+    //             : liquidController.currentPage + 1);
   }
 
   pageChangeCallback(int lpage) {

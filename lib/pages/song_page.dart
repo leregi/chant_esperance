@@ -12,15 +12,15 @@ class SongPage extends StatefulWidget {
   final String songTitle;
   final String songText;
   final int pageColor;
-  final Function nextPage;
-  final Function lastPage;
+  // final Function nextPage;
+  // final Function lastPage;
   
   const SongPage(
       {Key? key,
       required this.songText,
       required this.songTitle,
       required this.pageColor,
-      required this.songSubSectionId, required this.nextPage, required this.lastPage})
+      required this.songSubSectionId })
       : super(key: key);
 
   @override
@@ -96,26 +96,26 @@ class _SongPageState extends State<SongPage> {
             ),
           ),
         ),
-        Align(
-          alignment: Alignment.bottomRight,
-          child: Padding(
-            padding: const EdgeInsets.all(25.0),
-            child: InkWell(
-              onTap: () => widget.nextPage,
-              child: Icon(Icons.arrow_forward),
-            ),
-          ),
-        ),
-        Align(
-          alignment: Alignment.bottomLeft,
-          child: Padding(
-            padding: const EdgeInsets.all(25.0),
-            child: InkWell(
-              onTap: () => widget.lastPage,
-              child: Icon(Icons.arrow_back),
-            ),
-          ),
-        ),
+        // Align(
+        //   alignment: Alignment.bottomRight,
+        //   child: Padding(
+        //     padding: const EdgeInsets.all(25.0),
+        //     child: InkWell(
+        //       onTap: () => widget.nextPage,
+        //       child: Icon(Icons.arrow_forward),
+        //     ),
+        //   ),
+        // ),
+        // Align(
+        //   alignment: Alignment.bottomLeft,
+        //   child: Padding(
+        //     padding: const EdgeInsets.all(25.0),
+        //     child: InkWell(
+        //       onTap: () => widget.lastPage,
+        //       child: Icon(Icons.arrow_back),
+        //     ),
+        //   ),
+        // ),
       ]
       ),
     );

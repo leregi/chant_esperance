@@ -1,4 +1,4 @@
-// ignore_for_file: prefer_typing_uninitialized_variables, prefer_const_constructors, avoid_unnecessary_containers
+// ignore_for_file: prefer_typing_uninitialized_variables, prefer_const_constructors, avoid_unnecessary_containers, library_private_types_in_public_api
 
 import 'package:chant_esperance/data/models/sub_section.dart';
 import 'package:chant_esperance/pages/song_page_container.dart';
@@ -77,11 +77,13 @@ class _SubPartPageState extends State<SubPartPage> {
 
   @override
   Widget build(BuildContext context) {
+    
     // if(controller == null) {
     //   controller=TabController(length: 2, vsync: this);
     // }
+   
     final customFontSize =
-        Provider.of<GlobalStateProvider>(context).customFontSize;
+        Provider.of<GlobalStateProvider>(context, listen: false).customFontSize;
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       body: Padding(

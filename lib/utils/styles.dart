@@ -3,6 +3,7 @@
 
 import 'package:flutter/material.dart';
 
+
 class Styles {
   static ThemeData themeData(bool isDarkTheme, BuildContext context) {
     return ThemeData(
@@ -22,6 +23,7 @@ class Styles {
       brightness: isDarkTheme ? Brightness.dark : Brightness.light,
       buttonTheme: Theme.of(context).buttonTheme.copyWith(
           colorScheme: isDarkTheme ? ColorScheme.dark() : ColorScheme.light()),
+      fontFamily: 'FairPlay',
       appBarTheme: AppBarTheme(
         elevation: 0.0,
       ),
