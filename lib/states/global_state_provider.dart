@@ -1,5 +1,4 @@
 import 'package:chant_esperance/utils/global_preference.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class GlobalStateProvider with ChangeNotifier {
@@ -8,7 +7,16 @@ class GlobalStateProvider with ChangeNotifier {
   bool _darkTheme = false;
   double _customFontSize = 14.5;
 
-  // double get customeFontSize => _customFontSize;
+  GlobalStateProvider() {
+    _loadPreferences();
+  }
+
+  Future<void> _loadPreferences() async {
+    _darkTheme = await globalPreference.getTheme();
+    _customFontSize = await globalPreference.getThemeFontSize();
+    notifyListeners();
+  }
+
   bool get darkTheme => _darkTheme;
 
   double get customFontSize => _customFontSize;

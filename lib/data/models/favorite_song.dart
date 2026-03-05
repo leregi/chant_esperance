@@ -1,63 +1,59 @@
-// To parse this JSON data, do
-//
-//     final subSection = subSectionFromJson(jsonString);
-
-// ignore_for_file: non_constant_identifier_names, prefer_typing_uninitialized_variables
-
 import 'dart:convert';
 
-List<FavoriteSong> subSectionFromJson(String str) => List<FavoriteSong>.from(
+List<FavoriteSong> favoriteSongFromJson(String str) => List<FavoriteSong>.from(
     json.decode(str).map((x) => FavoriteSong.fromJson(x)));
 
-String subSectionToJson(List<FavoriteSong> data) =>
+String favoriteSongToJson(List<FavoriteSong> data) =>
     json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class FavoriteSong {
-  FavoriteSong(
-      {required this.subSectionId,
-      required this.title,
-      required this.text,
-      required this.sectionId,
-      required this.isFavorite,
-      required this.sectionTitle});
+  FavoriteSong({
+    required this.subSectionId,
+    required this.title,
+    required this.text,
+    required this.isFavorite,
+    required this.sectionTitle,
+  });
 
-  var subSectionId;
-  var number;
+  int subSectionId;
   String title;
-  var text;
-  var sectionId;
-  var isFavorite;
+  String text;
+  int isFavorite;
   String sectionTitle;
 
-  FavoriteSong copyWith(
-          {var subSectionId,
-          int? sectionId,
-          String? title,
-          String? text,
-          var isFavorite,
-          String? sectionTitle}) =>
+  FavoriteSong copyWith({
+    int? subSectionId,
+    String? title,
+    String? text,
+    int? isFavorite,
+    String? sectionTitle,
+  }) =>
       FavoriteSong(
-          subSectionId: subSectionId ?? this.subSectionId,
-          title: title ?? this.title,
-          text: text ?? this.text,
-          sectionId: sectionId ?? this.sectionId,
-          isFavorite: isFavorite ?? this.isFavorite,
-          sectionTitle: sectionTitle ?? this.sectionTitle);
-
-  factory FavoriteSong.fromJson(Map<String, dynamic> json) => FavoriteSong(
-        subSectionId: json["subSectionId"],
-        title: json["title"].toString(),
-        text: json["text"],
-        sectionId: json["sectionId"],
-        isFavorite: json["is_favorite"],
-        sectionTitle: json["sectionTitle"],
+        subSectionId: subSectionId ?? this.subSectionId,
+        title: title ?? this.title,
+        text: text ?? this.text,
+        isFavorite: isFavorite ?? this.isFavorite,
+        sectionTitle: sectionTitle ?? this.sectionTitle,
       );
 
+  factory FavoriteSong.fromJson(Map<String, dynamic> json) => FavoriteSong(
+        subSectionId: _toInt(json["subSectionId"]),
+        title: json["title"]?.toString() ?? '',
+        text: json["text"]?.toString() ?? '',
+        isFavorite: _toInt(json["is_favorite"]),
+        sectionTitle: json["sectionTitle"]?.toString() ?? '',
+      );
+
+  static int _toInt(dynamic value) {
+    if (value is int) return value;
+    if (value is String) return int.tryParse(value) ?? 0;
+    return 0;
+  }
+
   Map<String, dynamic> toJson() => {
-        "sub_section_id": subSectionId,
+        "subSectionId": subSectionId,
         "title": title,
         "text": text,
-        "section_id": sectionId,
         "is_favorite": isFavorite,
         "sectionTitle": sectionTitle,
       };

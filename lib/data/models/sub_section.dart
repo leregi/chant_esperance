@@ -1,9 +1,3 @@
-// To parse this JSON data, do
-//
-//     final subSection = subSectionFromJson(jsonString);
-
-// ignore_for_file: non_constant_identifier_names, prefer_typing_uninitialized_variables
-
 import 'dart:convert';
 
 List<SubSection> subSectionFromJson(String str) =>
@@ -13,29 +7,30 @@ String subSectionToJson(List<SubSection> data) =>
     json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class SubSection {
-  SubSection(
-      {required this.subSectionId,
-      required this.number,
-      required this.title,
-      required this.text,
-      required this.sectionId,
-      required this.isFavorite});
+  SubSection({
+    required this.subSectionId,
+    required this.number,
+    required this.title,
+    required this.text,
+    required this.sectionId,
+    required this.isFavorite,
+  });
 
-  var subSectionId;
-  var number;
+  int subSectionId;
+  int number;
   String title;
   String text;
-  var sectionId;
-  var isFavorite;
+  int sectionId;
+  int isFavorite;
 
-  SubSection copyWith(
-          {var subSectionId,
-          int? sectionId,
-          String? sectionTitle,
-          var number,
-          String? title,
-          String? text,
-          var isFavorite}) =>
+  SubSection copyWith({
+    int? subSectionId,
+    int? sectionId,
+    int? number,
+    String? title,
+    String? text,
+    int? isFavorite,
+  }) =>
       SubSection(
         subSectionId: subSectionId ?? this.subSectionId,
         number: number ?? this.number,
@@ -46,20 +41,26 @@ class SubSection {
       );
 
   factory SubSection.fromJson(Map<String, dynamic> json) => SubSection(
-        subSectionId: json["subSectionId"],
-        number: json["number"],
+        subSectionId: _toInt(json["subSectionId"]),
+        number: _toInt(json["number"]),
         title: json["title"].toString(),
-        text: json["text"],
-        sectionId: json["sectionId"],
-        isFavorite: json["is_favorite"],
+        text: json["text"]?.toString() ?? '',
+        sectionId: _toInt(json["sectionId"]),
+        isFavorite: _toInt(json["is_favorite"]),
       );
 
+  static int _toInt(dynamic value) {
+    if (value is int) return value;
+    if (value is String) return int.tryParse(value) ?? 0;
+    return 0;
+  }
+
   Map<String, dynamic> toJson() => {
-        "sub_section_id": subSectionId,
+        "subSectionId": subSectionId,
         "number": number,
         "title": title,
         "text": text,
-        "section_id": sectionId,
+        "sectionId": sectionId,
         "is_favorite": isFavorite,
       };
 }

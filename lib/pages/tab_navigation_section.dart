@@ -1,5 +1,3 @@
-// ignore_for_file: unnecessary_null_comparison
-
 import 'package:chant_esperance/pages/grid_song_page.dart';
 import 'package:chant_esperance/pages/sub_part_page.dart';
 import 'package:flutter/material.dart';
@@ -12,54 +10,67 @@ class TabNavigationSection extends StatefulWidget {
   final List<SubSection> subSection;
   final SubPartPage subPartPage;
   const TabNavigationSection({
-    Key? key, 
-    required this.subPartPage, 
-    required this.mainTitle, 
+    Key? key,
+    required this.subPartPage,
+    required this.mainTitle,
     required this.mainColor,
-    required this. subSection
-    }) : super(key: key);
+    required this.subSection,
+  }) : super(key: key);
 
   @override
   State<TabNavigationSection> createState() => _TabNavigationSectionState();
 }
 
-class _TabNavigationSectionState extends State<TabNavigationSection> with SingleTickerProviderStateMixin  {
+class _TabNavigationSectionState extends State<TabNavigationSection>
+    with SingleTickerProviderStateMixin {
   late TabController controller;
 
   @override
   void initState() {
     super.initState();
-      controller=TabController(length: 2, vsync: this);
+    controller = TabController(length: 2, vsync: this);
   }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    // ignore: prefer_conditional_assignment
-    if(controller == null) {
-     controller=TabController(length: 2, vsync: this);
-
-    }
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-         bottom: const TabBar(
-          indicatorColor: Colors.grey,
-          indicatorSize: TabBarIndicatorSize.label,
-          indicatorWeight: 5,
-          tabs: <Tab>[
-            Tab(text: "Chants",),
-            Tab(text: "Numéros",)
-         ]),
-         title: Text(widget.mainTitle),
-        centerTitle: true,
-        backgroundColor: Color(widget.mainColor),
-        elevation: 0.0,
-        titleTextStyle:
-            const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          bottom: const TabBar(
+              indicatorColor: Colors.grey,
+              indicatorSize: TabBarIndicatorSize.label,
+              indicatorWeight: 5,
+              tabs: <Tab>[
+                Tab(text: "Chants"),
+                Tab(text: "Numéros"),
+              ]),
+          title: Text(widget.mainTitle),
+          centerTitle: true,
+          backgroundColor: Color(widget.mainColor),
+          elevation: 0.0,
+          titleTextStyle:
+              const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          leading: InkWell(
+            onTap: () => Navigator.pop(context),
+            child: const Icon(
+              Icons.arrow_back_ios_new_outlined,
+              color: Colors.black,
+            ),
+          ),
         ),
         body: TabBarView(children: <Widget>[
           widget.subPartPage,
-          GridSongPage(subSection: widget.subSection, mainColor: widget.mainColor,)
+          GridSongPage(
+            subSection: widget.subSection,
+            mainColor: widget.mainColor,
+          )
         ]),
       ),
     );
