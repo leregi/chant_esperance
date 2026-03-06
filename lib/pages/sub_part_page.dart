@@ -105,25 +105,18 @@ class _SubPartPageState extends State<SubPartPage> {
                                   );
                                 },
                                 child: ListTile(
-                                  leading: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        _foundSections[index]
-                                            .number
-                                            .toString(),
-                                        style: TextStyle(
-                                          fontSize: customFontSize,
-                                        ),
-                                      ),
-                                      Text(
-                                        _foundSections[index].title,
-                                        style:
-                                            TextStyle(fontSize: customFontSize),
-                                      ),
-                                    ],
+                                  title: Text(
+                                    _foundSections[index].title,
+                                    style:
+                                        TextStyle(fontSize: customFontSize),
+                                  ),
+                                  subtitle: Text(
+                                    _foundSections[index]
+                                        .number
+                                        .toString(),
+                                    style: TextStyle(
+                                      fontSize: customFontSize,
+                                    ),
                                   ),
                                   trailing: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,

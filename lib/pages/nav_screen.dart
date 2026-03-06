@@ -1,8 +1,8 @@
+import 'package:chant_esperance/pages/collections_page.dart';
 import 'package:chant_esperance/pages/favorite_page.dart';
 import 'package:chant_esperance/pages/home_page.dart';
-import 'package:chant_esperance/pages/settings_page.dart';
+import 'package:chant_esperance/pages/search_page.dart';
 import 'package:flutter/material.dart';
-import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 
 class NavScreen extends StatefulWidget {
   const NavScreen({Key? key}) : super(key: key);
@@ -15,34 +15,47 @@ class _NavScreenState extends State<NavScreen> {
   int _selectedIndex = 0;
   final _screens = [
     const HomePage(),
+    const CollectionsPage(),
+    const SearchPage(),
     const FavoritePage(),
-    const SettingsPage(),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final items = <Widget>[
-      const Icon(Icons.home, size: 30.0),
-      const Icon(Icons.favorite, size: 30.0),
-      const Icon(Icons.settings, size: 30.0)
-    ];
     return Scaffold(
-      extendBody: true,
       body: _screens[_selectedIndex],
-      bottomNavigationBar: Theme(
-        data: Theme.of(context)
-            .copyWith(iconTheme: const IconThemeData(color: Colors.white)),
-        child: CurvedNavigationBar(
-          color: Colors.amber,
-          buttonBackgroundColor: Colors.green,
-          backgroundColor: Colors.transparent,
-          height: 70.0,
-          animationCurve: Curves.easeInOut,
-          animationDuration: const Duration(milliseconds: 300),
-          index: _selectedIndex,
-          items: items,
-          onTap: (index) => setState(() => _selectedIndex = index),
-        ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: (index) => setState(() => _selectedIndex = index),
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.black,
+        unselectedItemColor: Colors.grey,
+        selectedFontSize: 12,
+        unselectedFontSize: 12,
+        elevation: 0,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home),
+            label: 'Accueil',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.grid_view_outlined),
+            activeIcon: Icon(Icons.grid_view),
+            label: 'Sec',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.search),
+            activeIcon: Icon(Icons.search),
+            label: 'Recherche',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.star_outline),
+            activeIcon: Icon(Icons.star),
+            label: 'Favoris',
+          ),
+        ],
       ),
     );
   }

@@ -14,7 +14,7 @@ class ChantEsDatabase {
   static final ChantEsDatabase instance =
       ChantEsDatabase._privateConstructor();
 
-  static const _databaseVersion = 1;
+  static const _databaseVersion = 2;
   static const _tableMainSection = 'main_section';
   static const _tableSubSection = 'sub_section';
 
@@ -30,45 +30,17 @@ class ChantEsDatabase {
     var databasesPath = await getDatabasesPath();
     var path = join(databasesPath, "chant.db");
 
-    var exists = await databaseExists(path);
+    // Always copy fresh DB from assets to pick up schema/data changes
+    try {
+      await Directory(dirname(path)).create(recursive: true);
+    } catch (_) {}
 
-    if (!exists) {
-      try {
-        await Directory(dirname(path)).create(recursive: true);
-      } catch (_) {}
+    ByteData data = await rootBundle.load(join("assets", "chant.db"));
+    List<int> bytes =
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    await File(path).writeAsBytes(bytes, flush: true);
 
-      ByteData data = await rootBundle.load(join("assets", "chant.db"));
-      List<int> bytes =
-          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-
-      await File(path).writeAsBytes(bytes, flush: true);
-    }
-
-    return await openDatabase(path,
-        version: _databaseVersion, onCreate: onCreate);
-  }
-
-  Future onCreate(Database db, int version) async {
-    await db.execute('''
-          CREATE TABLE mainsection (
-            sectionId INTEGER NOT NULL,
-            sectionTitle STRING NOT NULL,
-            number INTEGER NOT NULL,
-            bannerColor STRING NOT NULL,
-            createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-          )
-          ''');
-
-    await db.execute('''
-          CREATE TABLE subsection (
-            subSectionId INTEGER NOT NULL,
-            number INTEGER NOT NULL,
-            title STRING NOT NULL,
-            sectionId INTEGER NOT NULL,
-            text TEXT NOT NULL,
-            is_favorite INTEGER
-          )
-          ''');
+    return await openDatabase(path, version: _databaseVersion);
   }
 
   static Future<List<MainSection>> getMainSections() async {
@@ -77,33 +49,45 @@ class ChantEsDatabase {
      SELECT * FROM $_tableMainSection
     ''');
 
-    List<MainSection> mainSections = [];
-    if (results.isNotEmpty) {
-      for (var result in results) {
-        MainSection mainSection = MainSection.fromJson(result);
-        mainSections.add(mainSection);
-      }
-    }
-    return mainSections;
+    return results.map((r) => MainSection.fromJson(r)).toList();
   }
 
   static Future<List<SubSection>> getSubSections() async {
     Database? db = await instance.database;
     List<Map<String, dynamic>> results = await db!.rawQuery('''
-    SELECT subSectionId, ms.sectionId, ms.sectionTitle,
-    sub_section.number, title, text, is_favorite
-    FROM $_tableSubSection
-    LEFT JOIN $_tableMainSection as ms ON sub_section.sectionId = ms.sectionId
+    SELECT s.subSectionId, s.number, s.title, s.text, s.sectionId, s.is_favorite,
+           ms.sectionTitle, ms.bannerColor
+    FROM $_tableSubSection s
+    LEFT JOIN $_tableMainSection ms ON s.sectionId = ms.sectionId
     ''');
 
-    List<SubSection> subSections = [];
-    if (results.isNotEmpty) {
-      for (var result in results) {
-        SubSection subSection = SubSection.fromJson(result);
-        subSections.add(subSection);
-      }
-    }
-    return subSections;
+    return results.map((r) => SubSection.fromJson(r)).toList();
+  }
+
+  static Future<List<SubSection>> getSubSectionsBySectionId(int sectionId) async {
+    Database? db = await instance.database;
+    List<Map<String, dynamic>> results = await db!.rawQuery('''
+    SELECT s.subSectionId, s.number, s.title, s.text, s.sectionId, s.is_favorite,
+           ms.sectionTitle, ms.bannerColor
+    FROM $_tableSubSection s
+    LEFT JOIN $_tableMainSection ms ON s.sectionId = ms.sectionId
+    WHERE s.sectionId = ?
+    ''', [sectionId]);
+
+    return results.map((r) => SubSection.fromJson(r)).toList();
+  }
+
+  static Future<List<SubSection>> searchSongs(String query) async {
+    Database? db = await instance.database;
+    List<Map<String, dynamic>> results = await db!.rawQuery('''
+    SELECT s.subSectionId, s.number, s.title, s.text, s.sectionId, s.is_favorite,
+           ms.sectionTitle, ms.bannerColor
+    FROM $_tableSubSection s
+    LEFT JOIN $_tableMainSection ms ON s.sectionId = ms.sectionId
+    WHERE s.title LIKE ? OR CAST(s.number AS TEXT) LIKE ?
+    ''', ['%$query%', '$query%']);
+
+    return results.map((r) => SubSection.fromJson(r)).toList();
   }
 
   static Future<void> toggleSongFavorite(int subSectionId) async {
@@ -128,20 +112,13 @@ class ChantEsDatabase {
   static Future<List<FavoriteSong>> getFavoriteSong() async {
     Database? db = await instance.database;
     List<Map<String, dynamic>> results = await db!.rawQuery('''
-     SELECT subSectionId, title, text, is_favorite, main_section.sectionTitle
-     FROM $_tableSubSection
-     LEFT JOIN $_tableMainSection ON sub_section.sectionId = main_section.sectionId
-     WHERE is_favorite = ?
+     SELECT s.subSectionId, s.number, s.title, s.text, s.is_favorite,
+            ms.sectionTitle, ms.bannerColor
+     FROM $_tableSubSection s
+     LEFT JOIN $_tableMainSection ms ON s.sectionId = ms.sectionId
+     WHERE s.is_favorite = ?
     ''', [1]);
 
-    List<FavoriteSong> favoriteSongs = [];
-    if (results.isNotEmpty) {
-      for (var result in results) {
-        FavoriteSong favoriteSong = FavoriteSong.fromJson(result);
-        favoriteSongs.add(favoriteSong);
-      }
-    }
-
-    return favoriteSongs;
+    return results.map((r) => FavoriteSong.fromJson(r)).toList();
   }
 }

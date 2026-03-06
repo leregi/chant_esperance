@@ -18,7 +18,7 @@ dependencies:
   path_provider: ^2.1.2
   url_launcher: ^6.2.4
   share_plus: ^7.2.2
-  font_awesome_flutter: ^10.7.0
+  font_awesome_flutter: 10.7.0
   curved_navigation_bar: ^1.0.3
   liquid_swipe: ^3.1.0
   cupertino_icons: ^1.0.6
@@ -27,6 +27,12 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.1
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/app_icon.jpeg"
 
 flutter:
   uses-material-design: true

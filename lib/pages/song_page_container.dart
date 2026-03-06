@@ -32,9 +32,9 @@ class _SongPageContainerState extends State<SongPageContainer> {
         itemBuilder: (context, index) {
           return SongPage(
             songText: widget.songPage[index].text,
-            songTitle: widget.songPage[index].title,
-            pageColor: widget.mainColor,
+            songTitle: '${widget.songPage[index].number} - ${widget.songPage[index].displayTitle}',
             songSubSectionId: widget.songPage[index].subSectionId,
+            isFavorited: widget.songPage[index].isFavorite == 1,
           );
         },
         positionSlideIcon: 0.8,

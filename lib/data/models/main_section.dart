@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final mainSection = mainSectionFromJson(jsonString);
-
 import 'dart:convert';
 
 MainSection mainSectionFromJson(String str) =>
@@ -23,6 +19,14 @@ class MainSection {
   int number;
   String bannerColor;
   String? createdAt;
+
+  int get colorValue {
+    try {
+      return int.parse(bannerColor.replaceFirst('0x', ''), radix: 16);
+    } catch (_) {
+      return 0xFFFFFFFF;
+    }
+  }
 
   MainSection copyWith({
     int? sectionId,
